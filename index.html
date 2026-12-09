@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>An Tâm Kế Toán — Giải Pháp Kế Toán & Đại Lý Thuế Trọn Gói</title>
+  <title>An Tâm Kế Toán - Giải Pháp Kế Toán & Đại Lý Thuế Trọn Gói</title>
   <meta name="description" content="Dịch vụ kế toán thuế trọn gói, báo cáo tài chính cuối năm, thành lập doanh nghiệp chuẩn mực số liệu, vững vàng pháp lý cho SME & Startup." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind Play CDN chỉ dành cho prototype; khi triển khai thật, hãy build CSS. -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -44,8 +44,9 @@
     }
   </script>
 
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons CDN: ghim phiên bản để tránh thay đổi ngoài ý muốn. -->
+  <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <script>document.documentElement.classList.add('js');</script>
 
   <style>
     /* ==========================================================================
@@ -90,18 +91,18 @@
     /* ==========================================================================
        2. SCROLL REVEAL & STAGGERED ANIMATIONS
        ========================================================================== */
-    .reveal {
+    .js .reveal {
       opacity: 0;
       transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
-    .reveal-up { transform: translateY(28px); }
-    .reveal-left { transform: translateX(-32px); }
-    .reveal-right { transform: translateX(32px); }
-    .reveal-scale { transform: scale(0.96); }
+    .js .reveal-up { transform: translateY(28px); }
+    .js .reveal-left { transform: translateX(-32px); }
+    .js .reveal-right { transform: translateX(32px); }
+    .js .reveal-scale { transform: scale(0.96); }
 
-    .reveal.is-visible {
+    .js .reveal.is-visible {
       opacity: 1;
       transform: translate(0, 0) scale(1);
     }
@@ -115,10 +116,6 @@
     /* ==========================================================================
        3. KEYFRAMES & MICRO-INTERACTIONS
        ========================================================================== */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
-    }
     @keyframes floatReverse {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(8px); }
@@ -129,9 +126,6 @@
       100% { transform: scale(1.4); opacity: 0; }
     }
 
-    .animate-float-slow {
-      animation: floatSlow 4.8s ease-in-out infinite;
-    }
     .animate-float-reverse {
       animation: floatReverse 5.4s ease-in-out infinite;
     }
@@ -226,7 +220,6 @@
         transform: none !important;
         transition: none !important;
       }
-      .animate-float-slow,
       .animate-float-reverse,
       .pulse-ring::before {
         animation: none !important;
@@ -261,7 +254,7 @@
             <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-navy-900 leading-none">
               An Tâm <span class="text-blue-600">Kế Toán</span>
             </span>
-            <span class="text-[11px] font-semibold text-slate-500 tracking-wider uppercase mt-0.5">
+            <span class="text-xs font-semibold text-slate-500 tracking-wider uppercase mt-0.5">
               Đại Lý Thuế & Kế Toán
             </span>
           </div>
@@ -292,57 +285,62 @@
           </a>
 
           <!-- Mobile Hamburger Button -->
-          <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer"
-            class="lg:hidden p-2.5 rounded-xl text-navy-900 hover:bg-slate-100 transition-colors">
-            <i data-lucide="menu" id="icon-menu-open" class="w-6 h-6"></i>
-            <i data-lucide="x" id="icon-menu-close" class="w-6 h-6 hidden"></i>
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer"
+            class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+            <span id="icon-menu-open" class="inline-flex items-center justify-center">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </span>
+            <span id="icon-menu-close" class="hidden items-center justify-center">
+              <i data-lucide="x" class="w-6 h-6"></i>
+            </span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Drawer Menu + Backdrop -->
-    <div id="mobile-backdrop" class="fixed inset-0 top-[72px] bg-navy-950/50 backdrop-blur-xs hidden lg:hidden z-40" aria-hidden="true"></div>
-    <div id="mobile-drawer" class="fixed top-[72px] right-0 bottom-0 w-full max-w-xs bg-white border-l border-slate-100 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out lg:hidden z-50 flex flex-col justify-between p-6 overflow-y-auto" aria-label="Menu di động">
-      <nav class="space-y-1.5">
-        <a href="#dich-vu" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
-          <span>Dịch vụ cốt lõi</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </a>
-        <a href="#uoc-tinh-phi" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
-          <span>Ước tính phí kế toán</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </a>
-        <a href="#quy-trinh" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
-          <span>Quy trình 4 bước</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </a>
-        <a href="#bang-gia" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
-          <span>Bảng giá dịch vụ</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </a>
-        <a href="#hoi-dap" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
-          <span>Câu hỏi thường gặp</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </a>
-        <a href="#lien-he" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
-          <span>Liên hệ tư vấn</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </a>
-      </nav>
-
-      <div class="pt-6 border-t border-slate-100 space-y-3">
-        <a href="#lien-he" class="mobile-nav-link w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-blue-600 text-white font-semibold shadow-md">
-          <span>Đăng ký tư vấn ngay</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-        <a href="tel:0909888686" class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-50 text-navy-900 font-semibold">
-          <i data-lucide="phone" class="w-4 h-4 text-blue-600"></i>
-          <span>0909 888 686</span>
-        </a>
-      </div>
-    </div>
   </header>
+
+  <!-- Mobile Drawer Menu + Backdrop -->
+  <div id="mobile-backdrop" class="fixed inset-0 top-[72px] bg-navy-950/50 backdrop-blur-sm hidden lg:hidden z-40" aria-hidden="true"></div>
+  <div id="mobile-drawer" inert class="fixed top-[72px] right-0 bottom-0 w-full max-w-xs bg-white border-l border-slate-100 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out lg:hidden z-50 flex flex-col justify-between p-6 overflow-y-auto" aria-label="Menu di động">
+    <nav class="space-y-1.5">
+      <a href="#dich-vu" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Dịch vụ cốt lõi</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+      </a>
+      <a href="#uoc-tinh-phi" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Ước tính phí kế toán</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+      </a>
+      <a href="#quy-trinh" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Quy trình 4 bước</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+      </a>
+      <a href="#bang-gia" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Bảng giá dịch vụ</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+      </a>
+      <a href="#hoi-dap" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Câu hỏi thường gặp</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+      </a>
+      <a href="#lien-he" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Liên hệ tư vấn</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+      </a>
+    </nav>
+
+    <div class="pt-6 border-t border-slate-100 space-y-3">
+      <a href="#lien-he" class="mobile-nav-link w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-blue-600 text-white font-semibold shadow-md">
+        <span>Đăng ký tư vấn ngay</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="tel:0909888686" class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-50 text-navy-900 font-semibold">
+        <i data-lucide="phone" class="w-4 h-4 text-blue-600"></i>
+        <span>0909 888 686</span>
+      </a>
+    </div>
+  </div>
 
   <main id="main-content">
     <!-- ==========================================================================
@@ -363,13 +361,13 @@
             </div>
 
             <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[44px] text-navy-900 leading-[1.18] tracking-tight mb-6">
-              Giải pháp Kế toán & Thuế trọn gói — 
+              Giải pháp Kế toán & Thuế trọn gói -
               <span class="text-transparent bg-clip-text bg-gradient-to-r from-navy-700 via-blue-600 to-sky-500">
                 Chuẩn mực số liệu, vững vàng pháp lý
               </span>
             </h1>
 
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl">
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl text-justify">
               Đồng hành cùng <strong>500+ doanh nghiệp SME & Startup</strong> kiểm soát chặt chẽ hóa đơn chứng từ, tối ưu chi phí hợp lệ và loại bỏ hoàn toàn rủi ro chậm nộp tờ khai thuế.
             </p>
 
@@ -412,7 +410,7 @@
                     <i data-lucide="pie-chart" class="w-5 h-5 text-sky-400"></i>
                   </div>
                   <div>
-                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Hệ Thống Giám Sát Thuế</p>
+                    <p class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Hệ Thống Giám Sát Thuế</p>
                     <h2 class="font-display font-bold text-navy-900 text-base">Báo Cáo Tuân Thủ Quý IV</h2>
                   </div>
                 </div>
@@ -430,10 +428,10 @@
                   </div>
                   <div>
                     <div class="flex items-center justify-between gap-2">
-                      <p class="text-xs font-bold text-navy-900">Nhắc lịch nộp Tờ khai & Thuế Quý</p>
-                      <span class="text-[11px] font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">Đã hoàn tất sớm 5 ngày</span>
+                      <p class="text-sm font-bold text-navy-900">Nhắc lịch nộp Tờ khai & Thuế Quý</p>
+                      <span class="text-xs font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">Đã hoàn tất sớm 5 ngày</span>
                     </div>
-                    <p class="text-xs text-slate-600 mt-1">Hạn chót quy định: ngày 30 tháng đầu quý tiếp theo. Không phát sinh tiền chậm nộp.</p>
+                    <p class="text-sm text-slate-600 mt-1 text-justify">Hạn chót quy định: ngày 30 tháng đầu quý tiếp theo. Không phát sinh tiền chậm nộp.</p>
                   </div>
                 </div>
 
@@ -445,7 +443,7 @@
                       <i data-lucide="trending-up" class="w-4 h-4 text-sky-400"></i>
                     </div>
                     <p class="font-display font-extrabold text-2xl text-sky-400">+28.5%</p>
-                    <p class="text-[11px] text-slate-300 mt-1">Hạch toán đúng luật thuế TNDN</p>
+                    <p class="text-sm text-slate-300 mt-1">Hạch toán đúng luật thuế TNDN</p>
                   </div>
 
                   <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100">
@@ -454,29 +452,29 @@
                       <i data-lucide="wallet" class="w-4 h-4 text-blue-600"></i>
                     </div>
                     <p class="font-display font-extrabold text-2xl text-navy-900">-45%</p>
-                    <p class="text-[11px] text-slate-500 mt-1">So với duy trì kế toán nội bộ</p>
+                    <p class="text-sm text-slate-600 mt-1">So với duy trì kế toán nội bộ</p>
                   </div>
                 </div>
               </div>
 
               <!-- Trạng thái tờ khai thuế GTGT / TNDN -->
               <div class="space-y-2.5">
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Trạng thái tờ khai & Sổ sách</p>
-                <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-100 shadow-xs">
+                <p class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Trạng thái tờ khai & Sổ sách</p>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-100 shadow-sm">
                   <div class="flex items-center gap-2.5">
                     <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
                       <i data-lucide="file-check" class="w-4 h-4"></i>
                     </span>
-                    <span class="text-xs sm:text-sm font-medium text-slate-700">Tờ khai Thuế GTGT (Mẫu 01/GTGT)</span>
+                    <span class="text-sm font-medium text-slate-700">Tờ khai Thuế GTGT (Mẫu 01/GTGT)</span>
                   </div>
                   <span class="text-xs font-bold text-blue-600">Cơ quan thuế chấp nhận</span>
                 </div>
-                <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-100 shadow-xs">
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-100 shadow-sm">
                   <div class="flex items-center gap-2.5">
                     <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
                       <i data-lucide="file-check" class="w-4 h-4"></i>
                     </span>
-                    <span class="text-xs sm:text-sm font-medium text-slate-700">Tạm tính Thuế TNDN & TNCN</span>
+                    <span class="text-sm font-medium text-slate-700">Tạm tính Thuế TNDN & TNCN</span>
                   </div>
                   <span class="text-xs font-bold text-blue-600">Khớp sổ cái 100%</span>
                 </div>
@@ -484,24 +482,13 @@
             </div>
 
             <!-- Badge nổi 1 -->
-            <div class="hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-white shadow-xl border border-blue-100 absolute -top-6 -left-6 animate-float-slow">
-              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md">
-                <i data-lucide="award" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <p class="text-xs font-bold text-navy-900">Chứng chỉ Đại lý Thuế</p>
-                <p class="text-[11px] text-slate-500">Bộ Tài Chính cấp phép</p>
-              </div>
-            </div>
-
-            <!-- Badge nổi 2 -->
             <div class="hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-navy-900 text-white shadow-xl absolute -bottom-5 -right-4 animate-float-reverse">
               <div class="w-9 h-9 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center">
                 <i data-lucide="lock" class="w-4 h-4"></i>
               </div>
               <div>
-                <p class="text-xs font-bold">Bảo mật NDA 100%</p>
-                <p class="text-[11px] text-slate-300">Lưu trữ chuẩn ISO 27001</p>
+                <p class="text-sm font-bold">Bảo mật NDA 100%</p>
+                <p class="text-sm text-slate-300">Lưu trữ chuẩn ISO 27001</p>
               </div>
             </div>
           </div>
@@ -518,36 +505,36 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 text-center">
           
-          <div class="reveal reveal-up p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+          <div class="reveal reveal-up p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
             <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-sky-400 mb-2">
               <span class="counter" data-target="500" data-suffix="+">0</span>
             </div>
             <p class="text-sm sm:text-base font-semibold text-white">Doanh nghiệp đồng hành</p>
-            <p class="text-xs text-slate-300 mt-1">Thương mại, Sản xuất, Xây dựng, XNK</p>
+            <p class="text-sm text-slate-300 mt-1 text-justify">Thương mại, Sản xuất, Xây dựng, XNK</p>
           </div>
 
-          <div class="reveal reveal-up delay-100 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+          <div class="reveal reveal-up delay-100 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
             <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-2">
               <span class="counter" data-target="12" data-suffix="+">0</span>
             </div>
             <p class="text-sm sm:text-base font-semibold text-white">Năm kinh nghiệm thực chiến</p>
-            <p class="text-xs text-slate-300 mt-1">Đội ngũ Kế toán trưởng & Chuyên gia thuế</p>
+            <p class="text-sm text-slate-300 mt-1 text-justify">Đội ngũ Kế toán trưởng &amp; <span class="whitespace-nowrap">Chuyên gia thuế</span></p>
           </div>
 
-          <div class="reveal reveal-up delay-200 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+          <div class="reveal reveal-up delay-200 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
             <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-sky-400 mb-2">
               <span class="counter" data-target="100" data-suffix="%">0</span>
             </div>
             <p class="text-sm sm:text-base font-semibold text-white">Bảo mật dữ liệu</p>
-            <p class="text-xs text-slate-300 mt-1">Cam kết pháp lý NDA trọn đời</p>
+            <p class="text-sm text-slate-300 mt-1 text-justify">Cam kết pháp lý NDA trọn đời</p>
           </div>
 
-          <div class="reveal reveal-up delay-300 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+          <div class="reveal reveal-up delay-300 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
             <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-2">
               <span class="counter" data-target="0" data-suffix="đ">0</span>
             </div>
             <p class="text-sm sm:text-base font-semibold text-white">Phạt chậm nộp tờ khai</p>
-            <p class="text-xs text-slate-300 mt-1">Hệ thống kiểm soát hạn nộp 3 lớp</p>
+            <p class="text-sm text-slate-300 mt-1 text-justify">Hệ thống kiểm soát hạn nộp 3 lớp</p>
           </div>
 
         </div>
@@ -565,10 +552,10 @@
               Dịch Vụ Chuyên Sâu
             </span>
             <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-900">
-              Giải Pháp Kế Toán & Pháp Lý Thuế Toàn Diện
+              Giải Pháp Kế Toán & Pháp Lý Thuế <span class="whitespace-nowrap">Toàn Diện</span>
             </h2>
           </div>
-          <p class="text-slate-600 text-sm sm:text-base max-w-md">
+          <p class="text-slate-600 text-sm sm:text-base max-w-xl text-justify">
             Nhấn <strong>"Xem chi tiết đầu việc"</strong> ở từng dịch vụ để xem danh mục hồ sơ bàn giao và thời gian cam kết thực hiện.
           </p>
         </div>
@@ -588,7 +575,7 @@
               <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
                 Kế toán thuế trọn gói
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              <p class="text-sm text-slate-600 leading-relaxed mb-6 text-justify">
                 Thay thế hoàn toàn phòng kế toán nội bộ: kiểm tra tính hợp lệ hóa đơn đầu vào/ra, kê khai thuế GTGT, TNCN, tạm tính TNDN và hạch toán sổ sách chuẩn mực.
               </p>
             </div>
@@ -597,7 +584,7 @@
                 <span>Xem chi tiết đầu việc</span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
               </button>
-              <span class="text-xs font-medium text-slate-400">Hàng tháng / Quý</span>
+              <span class="text-xs font-medium text-slate-600">Hàng tháng / Quý</span>
             </div>
           </article>
 
@@ -613,7 +600,7 @@
               <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
                 Báo cáo tài chính cuối năm
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              <p class="text-sm text-slate-600 leading-relaxed mb-6 text-justify">
                 Lập bộ Báo cáo tài chính chuẩn Thông tư 133/200, quyết toán thuế TNDN & TNCN năm, in đóng quyển toàn bộ hệ thống sổ kế toán và nộp đúng hạn.
               </p>
             </div>
@@ -622,7 +609,7 @@
                 <span>Xem chi tiết đầu việc</span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
               </button>
-              <span class="text-xs font-medium text-slate-400">Trước 31/03</span>
+              <span class="text-xs font-medium text-slate-600">Trước 31/03</span>
             </div>
           </article>
 
@@ -638,7 +625,7 @@
               <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
                 Thành lập doanh nghiệp & GPKD
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              <p class="text-sm text-slate-600 leading-relaxed mb-6 text-justify">
                 Tư vấn loại hình công ty, mã ngành, vốn điều lệ; hoàn tất thủ tục cấp GPKD, khắc dấu, chữ ký số, hóa đơn điện tử và khai thuế ban đầu trọn gói.
               </p>
             </div>
@@ -647,7 +634,7 @@
                 <span>Xem chi tiết đầu việc</span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
               </button>
-              <span class="text-xs font-medium text-slate-400">Không phát sinh</span>
+              <span class="text-xs font-medium text-slate-600">Không phát sinh</span>
             </div>
           </article>
 
@@ -663,7 +650,7 @@
               <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
                 Soát xét & Dọn dẹp sổ sách
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              <p class="text-sm text-slate-600 leading-relaxed mb-6 text-justify">
                 Kiểm tra toàn diện sổ sách các năm cũ, phát hiện sai lệch giữa sổ kế toán và tờ khai thuế, điều chỉnh bổ sung và hoàn thiện hồ sơ trước kỳ thanh tra.
               </p>
             </div>
@@ -672,7 +659,7 @@
                 <span>Xem chi tiết đầu việc</span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
               </button>
-              <span class="text-xs font-medium text-slate-400">Khảo sát miễn phí</span>
+              <span class="text-xs font-medium text-slate-600">Khảo sát miễn phí</span>
             </div>
           </article>
 
@@ -688,7 +675,7 @@
               <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
                 Kế toán tiền lương & BHXH
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              <p class="text-sm text-slate-600 leading-relaxed mb-6 text-justify">
                 Đăng ký tham gia BHXH lần đầu, báo tăng/giảm lao động, giải quyết chế độ thai sản, ốm đau, xây dựng thang bảng lương và tính lương hàng tháng.
               </p>
             </div>
@@ -697,7 +684,7 @@
                 <span>Xem chi tiết đầu việc</span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
               </button>
-              <span class="text-xs font-medium text-slate-400">Hồ sơ điện tử</span>
+              <span class="text-xs font-medium text-slate-600">Hồ sơ điện tử</span>
             </div>
           </article>
 
@@ -713,7 +700,7 @@
               <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
                 Đại diện giải trình & Quyết toán thuế
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              <p class="text-sm text-slate-600 leading-relaxed mb-6 text-justify">
                 Thay mặt doanh nghiệp trực tiếp làm việc, giải trình số liệu với đoàn thanh tra kiểm tra thuế, bảo vệ tối đa chi phí hợp lý và quyền lợi doanh nghiệp.
               </p>
             </div>
@@ -722,7 +709,7 @@
                 <span>Xem chi tiết đầu việc</span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
               </button>
-              <span class="text-xs font-medium text-slate-400">Trực tiếp 1-1</span>
+              <span class="text-xs font-medium text-slate-600">Trực tiếp 1-1</span>
             </div>
           </article>
 
@@ -742,7 +729,7 @@
           <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-900 mb-4">
             Ước Tính Nhanh Phí Dịch Vụ Kế Toán
           </h2>
-          <p class="text-slate-600 text-base">
+          <p class="text-slate-600 text-base text-justify">
             Chọn lĩnh vực hoạt động và số lượng hóa đơn phát sinh trung bình mỗi tháng để nhận ngay mức phí trọn gói dự kiến và danh sách quyền lợi đi kèm.
           </p>
         </div>
@@ -758,34 +745,28 @@
                   1. Lĩnh vực hoạt động chính của doanh nghiệp:
                 </label>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Chọn lĩnh vực hoạt động">
-                  <button type="button" data-industry="trade" role="radio" aria-checked="true"
-                    class="est-industry-btn p-4 rounded-2xl border-2 border-blue-600 bg-blue-600/5 text-left transition-all">
-                    <div class="flex items-center justify-between mb-1.5">
-                      <i data-lucide="store" class="w-5 h-5 text-blue-600"></i>
-                      <span class="w-4 h-4 rounded-full border-4 border-blue-600 bg-white"></span>
-                    </div>
-                    <p class="font-display font-bold text-sm text-navy-900">Thương mại & Dịch vụ</p>
-                    <p class="text-xs text-slate-500 mt-0.5">Bán lẻ, tư vấn, phần mềm...</p>
+                  <button type="button" data-sector="trade" role="radio" aria-checked="true"
+                    class="sector-btn flex items-center justify-between p-3.5 rounded-xl border text-left transition">
+                    <span class="font-medium text-sm">Thương mại & Dịch vụ</span>
+                    <span data-check-icon aria-hidden="true" class="inline-flex items-center text-blue-600 opacity-0 transition-opacity">
+                      <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    </span>
                   </button>
 
-                  <button type="button" data-industry="manufacturing" role="radio" aria-checked="false"
-                    class="est-industry-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white text-left transition-all">
-                    <div class="flex items-center justify-between mb-1.5">
-                      <i data-lucide="factory" class="w-5 h-5 text-slate-500"></i>
-                      <span class="w-4 h-4 rounded-full border-2 border-slate-300 bg-white"></span>
-                    </div>
-                    <p class="font-display font-bold text-sm text-navy-900">Sản xuất & Xây dựng</p>
-                    <p class="text-xs text-slate-500 mt-0.5">Tính giá thành, định mức NVL</p>
+                  <button type="button" data-sector="manufacturing" role="radio" aria-checked="false"
+                    class="sector-btn flex items-center justify-between p-3.5 rounded-xl border text-left transition">
+                    <span class="font-medium text-sm">Sản xuất & Xây dựng</span>
+                    <span data-check-icon aria-hidden="true" class="inline-flex items-center text-blue-600 opacity-0 transition-opacity">
+                      <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    </span>
                   </button>
 
-                  <button type="button" data-industry="importExport" role="radio" aria-checked="false"
-                    class="est-industry-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white text-left transition-all">
-                    <div class="flex items-center justify-between mb-1.5">
-                      <i data-lucide="ship" class="w-5 h-5 text-slate-500"></i>
-                      <span class="w-4 h-4 rounded-full border-2 border-slate-300 bg-white"></span>
-                    </div>
-                    <p class="font-display font-bold text-sm text-navy-900">Xuất nhập khẩu</p>
-                    <p class="text-xs text-slate-500 mt-0.5">Tờ khai hải quan, ngoại tệ</p>
+                  <button type="button" data-sector="importExport" role="radio" aria-checked="false"
+                    class="sector-btn flex items-center justify-between p-3.5 rounded-xl border text-left transition">
+                    <span class="font-medium text-sm">Xuất nhập khẩu</span>
+                    <span data-check-icon aria-hidden="true" class="inline-flex items-center text-blue-600 opacity-0 transition-opacity">
+                      <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    </span>
                   </button>
                 </div>
               </div>
@@ -798,15 +779,15 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" role="radiogroup" aria-label="Chọn số lượng hóa đơn mỗi tháng">
                   <button type="button" data-volume="0-20" role="radio" aria-checked="true"
                     class="est-volume-btn py-3.5 px-4 rounded-xl border-2 border-navy-900 bg-navy-900 text-white font-bold text-sm transition-all text-center">
-                    0 – 20 hóa đơn
+                    0 - 20 hóa đơn
                   </button>
                   <button type="button" data-volume="21-60" role="radio" aria-checked="false"
                     class="est-volume-btn py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 font-bold text-sm transition-all text-center">
-                    21 – 60 hóa đơn
+                    21 - 60 hóa đơn
                   </button>
                   <button type="button" data-volume="61-150" role="radio" aria-checked="false"
                     class="est-volume-btn py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 font-bold text-sm transition-all text-center">
-                    61 – 150 hóa đơn
+                    61 - 150 hóa đơn
                   </button>
                   <button type="button" data-volume="150+" role="radio" aria-checked="false"
                     class="est-volume-btn py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 font-bold text-sm transition-all text-center">
@@ -829,15 +810,15 @@
               <div class="relative">
                 <div class="flex items-center justify-between mb-2">
                   <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Chi Phí Trọn Gói Dự Kiến</span>
-                  <span id="est-tier-badge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-xs font-semibold text-slate-200">Gói Khởi Nghiệp</span>
+                  <span id="est-tier-badge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-xs font-semibold text-slate-200"></span>
                 </div>
 
                 <div class="flex items-baseline gap-2 my-3">
-                  <span id="est-price-display" class="font-display font-extrabold text-3xl sm:text-4xl text-white">700.000đ</span>
+                  <span id="est-price-display" class="font-display font-extrabold text-3xl sm:text-4xl text-white"></span>
                   <span class="text-sm text-slate-300">/ tháng</span>
                 </div>
-                <p id="est-summary-text" class="text-xs text-slate-300 pb-5 mb-5 border-b border-white/10">
-                  Áp dụng cho lĩnh vực Thương mại & Dịch vụ (0 – 20 hóa đơn/tháng).
+                <p id="est-summary-text" class="text-sm text-slate-300 pb-5 mb-5 border-b border-white/10 text-justify">
+                  Áp dụng cho lĩnh vực Thương mại & Dịch vụ (0 - 20 hóa đơn/tháng).
                 </p>
 
                 <p class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">Quyền lợi đã bao gồm trong phí:</p>
@@ -870,7 +851,7 @@
           <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-900 mb-4">
             4 Bước Triển Khai Nhanh Gọn & Minh Bạch
           </h2>
-          <p class="text-slate-600 text-base">
+          <p class="text-slate-600 text-base text-justify">
             Bàn giao chứng từ điện tử linh hoạt, theo dõi tiến độ kê khai thuế minh bạch qua nhóm hỗ trợ chuyên biệt 1-1 với Kế toán trưởng.
           </p>
         </div>
@@ -887,7 +868,7 @@
             <h3 class="font-display font-bold text-lg text-navy-900 mb-2.5">
               Tiếp nhận & Khảo sát hồ sơ
             </h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
+            <p class="text-sm text-slate-600 leading-relaxed text-justify">
               Lắng nghe nhu cầu, kiểm tra sơ bộ tình trạng hóa đơn, tờ khai và hệ thống sổ sách hiện tại của doanh nghiệp.
             </p>
           </div>
@@ -900,7 +881,7 @@
             <h3 class="font-display font-bold text-lg text-navy-900 mb-2.5">
               Tư vấn phương án & Báo giá
             </h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
+            <p class="text-sm text-slate-600 leading-relaxed text-justify">
               Đề xuất giải pháp tối ưu chi phí thuế hợp lệ kèm báo giá trọn gói cam kết không phát sinh chi phí ẩn.
             </p>
           </div>
@@ -913,7 +894,7 @@
             <h3 class="font-display font-bold text-lg text-navy-900 mb-2.5">
               Ký hợp đồng & Hạch toán định kỳ
             </h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
+            <p class="text-sm text-slate-600 leading-relaxed text-justify">
               Ký kết hợp đồng pháp lý bảo mật NDA, đồng bộ hóa đơn điện tử và hạch toán nghiệp vụ trên phần mềm chuẩn.
             </p>
           </div>
@@ -926,7 +907,7 @@
             <h3 class="font-display font-bold text-lg text-navy-900 mb-2.5">
               Báo cáo & Quyết toán thuế
             </h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
+            <p class="text-sm text-slate-600 leading-relaxed text-justify">
               Nộp tờ khai đúng hạn, gửi báo cáo quản trị hàng quý, lập BCTC năm và đại diện giải trình với cơ quan thuế.
             </p>
           </div>
@@ -941,12 +922,12 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12 reveal reveal-up">
           <span class="inline-block px-3.5 py-1 rounded-full bg-blue-600/10 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
-            Chi Phí Hợp Lý — Minh Bạch
+            Chi Phí Hợp Lý - Minh Bạch
           </span>
           <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-900 mb-4">
             Bảng Giá Gói Dịch Vụ Kế Toán Trọn Gói
           </h2>
-          <p class="text-slate-600 text-base mb-8">
+          <p class="text-slate-600 text-base mb-8 text-justify">
             Lựa chọn chu kỳ thanh toán linh hoạt. Tiết kiệm ngay <strong>15% chi phí</strong> khi đăng ký gói hợp đồng theo năm.
           </p>
 
@@ -959,7 +940,7 @@
             <button type="button" id="billing-annual-btn" data-billing="annual" role="tab" aria-selected="false"
               class="billing-toggle-btn px-5 sm:px-6 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-navy-900 flex items-center gap-2">
               <span>Thanh toán theo Năm</span>
-              <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-extrabold">-15%</span>
+              <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs font-extrabold">-15%</span>
             </button>
           </div>
         </div>
@@ -968,25 +949,23 @@
         <div id="pricing-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch transition-opacity duration-200">
           
           <!-- Gói 1: Gói Khởi Nghiệp -->
-          <div class="reveal reveal-up bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-blue-300 transition-all">
+          <div data-package-card="starter" class="reveal reveal-up bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-blue-300 transition-all">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <h3 class="font-display font-bold text-xl text-navy-900">Gói Khởi Nghiệp</h3>
+                <h3 data-package-name class="font-display font-bold text-xl text-navy-900">Gói Khởi Nghiệp</h3>
                 <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">Startup / Mới thành lập</span>
               </div>
-              <p class="text-sm text-slate-500 mb-6">
+              <p class="text-sm text-slate-500 mb-6 text-justify">
                 Dành cho doanh nghiệp mới thành lập, chưa phát sinh nhiều hóa đơn mua vào/bán ra.
               </p>
 
               <div class="pb-6 mb-6 border-b border-slate-100">
                 <div class="flex items-baseline gap-1.5">
                   <span class="text-sm font-medium text-slate-500">Từ</span>
-                  <span id="price-starter" class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900">600.000đ</span>
+                  <span id="price-starter" data-monthly-price="600000" class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900"></span>
                   <span class="text-sm font-medium text-slate-500">/ tháng</span>
                 </div>
-                <p id="billing-note-starter" class="text-xs font-semibold text-slate-500 mt-2">
-                  Thanh toán định kỳ 1.800.000đ / quý
-                </p>
+                <p id="billing-note-starter" data-billing-note class="text-sm font-semibold text-slate-500 mt-2 text-justify"></p>
               </div>
 
               <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
@@ -1006,49 +985,47 @@
                   <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
                   <span>Lập Báo cáo tài chính & Quyết toán cuối năm</span>
                 </li>
-                <li class="flex items-start gap-3 text-slate-400">
+                <li class="flex items-start gap-3 text-slate-500">
                   <i data-lucide="minus" class="w-5 h-5 shrink-0 mt-0.5"></i>
                   <span>Theo dõi kho chi tiết & Hồ sơ BHXH</span>
                 </li>
               </ul>
             </div>
 
-            <button type="button" data-package="Gói Khởi Nghiệp"
+            <button type="button" data-package="starter"
               class="select-package-btn w-full py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-navy-900 text-navy-900 hover:text-white font-bold text-sm transition-all">
-              Đăng ký Gói Khởi Nghiệp
+              Đăng ký <span data-package-action></span>
             </button>
           </div>
 
           <!-- Gói 2: Gói Toàn Diện (Phổ biến nhất) -->
-          <div class="reveal reveal-up delay-100 relative bg-gradient-to-b from-navy-900 to-navy-700 text-white rounded-3xl p-8 border-2 border-sky-400 shadow-2xl shadow-navy-900/20 flex flex-col justify-between lg:-translate-y-3">
+          <div data-package-card="comprehensive" data-package-featured class="reveal reveal-up delay-100 relative bg-gradient-to-b from-navy-900 to-navy-700 text-white rounded-3xl p-8 border-2 border-sky-400 shadow-2xl shadow-navy-900/20 flex flex-col justify-between lg:-translate-y-3">
             <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-blue-600 to-sky-500 text-white text-xs font-extrabold uppercase tracking-wider shadow-md whitespace-nowrap">
               Phổ Biến Nhất
             </div>
 
             <div>
               <div class="flex items-center justify-between mb-3 mt-1">
-                <h3 class="font-display font-bold text-xl text-white">Gói Toàn Diện</h3>
+                <h3 data-package-name class="font-display font-bold text-xl text-white">Gói Toàn Diện</h3>
                 <span class="text-xs font-semibold px-3 py-1 rounded-full bg-sky-400/20 text-sky-300">Doanh nghiệp SME</span>
               </div>
-              <p class="text-sm text-slate-300 mb-6">
+              <p class="text-sm text-slate-300 mb-6 text-justify">
                 Giải pháp kế toán thuế trọn gói tối ưu nhất cho doanh nghiệp SME đang tăng trưởng ổn định.
               </p>
 
               <div class="pb-6 mb-6 border-b border-white/10">
                 <div class="flex items-baseline gap-1.5">
                   <span class="text-sm font-medium text-slate-300">Từ</span>
-                  <span id="price-comprehensive" class="font-display font-extrabold text-3xl sm:text-4xl text-sky-400">1.400.000đ</span>
+                  <span id="price-comprehensive" data-monthly-price="1400000" class="font-display font-extrabold text-3xl sm:text-4xl text-sky-400"></span>
                   <span class="text-sm font-medium text-slate-300">/ tháng</span>
                 </div>
-                <p id="billing-note-comprehensive" class="text-xs font-semibold text-sky-300 mt-2">
-                  Thanh toán định kỳ 4.200.000đ / quý
-                </p>
+                <p id="billing-note-comprehensive" data-billing-note class="text-sm font-semibold text-sky-300 mt-2 text-justify"></p>
               </div>
 
               <ul class="space-y-3.5 text-sm text-slate-200 mb-8">
                 <li class="flex items-start gap-3">
                   <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
-                  <span>Bao gồm toàn bộ quyền lợi <strong>Gói Khởi Nghiệp</strong></span>
+                  <span>Bao gồm toàn bộ quyền lợi <strong data-package-name-ref="starter"></strong></span>
                 </li>
                 <li class="flex items-start gap-3">
                   <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
@@ -1069,38 +1046,36 @@
               </ul>
             </div>
 
-            <button type="button" data-package="Gói Toàn Diện"
+            <button type="button" data-package="comprehensive"
               class="select-package-btn w-full py-4 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-navy-950/30 transition-all">
-              Đăng ký Gói Toàn Diện
+              Đăng ký <span data-package-action></span>
             </button>
           </div>
 
           <!-- Gói 3: Gói Doanh Nghiệp -->
-          <div class="reveal reveal-up delay-200 bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-blue-300 transition-all">
+          <div data-package-card="enterprise" class="reveal reveal-up delay-200 bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-blue-300 transition-all">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <h3 class="font-display font-bold text-xl text-navy-900">Gói Doanh Nghiệp</h3>
+                <h3 data-package-name class="font-display font-bold text-xl text-navy-900">Gói Doanh Nghiệp</h3>
                 <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-700">Quy mô mở rộng</span>
               </div>
-              <p class="text-sm text-slate-500 mb-6">
+              <p class="text-sm text-slate-500 mb-6 text-justify">
                 Dành cho công ty doanh thu lớn, sản xuất, xây dựng, xuất nhập khẩu hoặc nhiều chi nhánh.
               </p>
 
               <div class="pb-6 mb-6 border-b border-slate-100">
                 <div class="flex items-baseline gap-1.5">
                   <span class="text-sm font-medium text-slate-500">Từ</span>
-                  <span id="price-enterprise" class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900">2.800.000đ</span>
+                  <span id="price-enterprise" data-monthly-price="2800000" class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900"></span>
                   <span class="text-sm font-medium text-slate-500">/ tháng</span>
                 </div>
-                <p id="billing-note-enterprise" class="text-xs font-semibold text-slate-500 mt-2">
-                  Thanh toán định kỳ 8.400.000đ / quý
-                </p>
+                <p id="billing-note-enterprise" data-billing-note class="text-sm font-semibold text-slate-500 mt-2 text-justify"></p>
               </div>
 
               <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
                 <li class="flex items-start gap-3">
                   <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
-                  <span>Bao gồm toàn bộ quyền lợi <strong>Gói Toàn Diện</strong></span>
+                  <span>Bao gồm toàn bộ quyền lợi <strong data-package-name-ref="comprehensive"></strong></span>
                 </li>
                 <li class="flex items-start gap-3">
                   <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
@@ -1121,9 +1096,9 @@
               </ul>
             </div>
 
-            <button type="button" data-package="Gói Doanh Nghiệp"
+            <button type="button" data-package="enterprise"
               class="select-package-btn w-full py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-navy-900 text-navy-900 hover:text-white font-bold text-sm transition-all">
-              Đăng ký Gói Doanh Nghiệp
+              Đăng ký <span data-package-action></span>
             </button>
           </div>
 
@@ -1146,7 +1121,7 @@
             <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 mb-4">
               Câu Hỏi Thường Gặp
             </h2>
-            <p class="text-slate-600 text-sm sm:text-base mb-8">
+            <p class="text-slate-600 text-sm sm:text-base mb-8 text-justify">
               Những vấn đề pháp lý thuế và trách nhiệm dịch vụ được các chủ doanh nghiệp quan tâm nhất.
             </p>
 
@@ -1159,7 +1134,7 @@
                 </button>
                 <div class="faq-content">
                   <div class="faq-inner">
-                    <p class="pt-3 text-sm text-slate-600 leading-relaxed">
+                    <p class="pt-3 text-sm text-slate-600 leading-relaxed text-justify">
                       <strong>Có.</strong> Dù chưa phát sinh hóa đơn mua vào hay bán ra, doanh nghiệp vẫn bắt buộc nộp tờ khai thuế GTGT hàng quý và Báo cáo tài chính cuối năm. Nộp chậm sẽ bị phạt từ 2.000.000đ đến 25.000.000đ theo Nghị định 125/2020/NĐ-CP.
                     </p>
                   </div>
@@ -1174,7 +1149,7 @@
                 </button>
                 <div class="faq-content">
                   <div class="faq-inner">
-                    <p class="pt-3 text-sm text-slate-600 leading-relaxed">
+                    <p class="pt-3 text-sm text-slate-600 leading-relaxed text-justify">
                       Hợp đồng của <strong>An Tâm Kế Toán</strong> quy định rõ: chúng tôi chịu trách nhiệm trực tiếp giải trình và <strong>bồi thường 100% tiền phạt</strong> nếu phát sinh sai sót do lỗi nghiệp vụ hoặc chậm nộp tờ khai của chúng tôi.
                     </p>
                   </div>
@@ -1189,8 +1164,8 @@
                 </button>
                 <div class="faq-content">
                   <div class="faq-inner">
-                    <p class="pt-3 text-sm text-slate-600 leading-relaxed">
-                      Bạn chỉ cần gửi file XML/PDF hóa đơn đầu vào – đầu ra, sao kê ngân hàng và bảng chấm công qua Zalo hoặc Email. Chúng tôi sẽ đồng bộ dữ liệu hóa đơn điện tử và xử lý toàn bộ sổ sách.
+                    <p class="pt-3 text-sm text-slate-600 leading-relaxed text-justify">
+                      Bạn chỉ cần gửi file XML/PDF hóa đơn đầu vào - đầu ra, sao kê ngân hàng và bảng chấm công qua Zalo hoặc Email. Chúng tôi sẽ đồng bộ dữ liệu hóa đơn điện tử và xử lý toàn bộ sổ sách.
                     </p>
                   </div>
                 </div>
@@ -1204,7 +1179,7 @@
                 </button>
                 <div class="faq-content">
                   <div class="faq-inner">
-                    <p class="pt-3 text-sm text-slate-600 leading-relaxed">
+                    <p class="pt-3 text-sm text-slate-600 leading-relaxed text-justify">
                       Chắc chắn có. Toàn bộ dữ liệu sao lưu phần mềm kế toán, file Excel sổ cái, báo cáo tài chính và bản cứng đóng quyển ký tên đóng dấu đều được bàn giao đầy đủ cho doanh nghiệp lưu trữ.
                     </p>
                   </div>
@@ -1225,7 +1200,7 @@
                 <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-2">
                   Đăng Ký Nhận Tư Vấn & Báo Giá Chi Tiết
                 </h2>
-                <p class="text-slate-300 text-sm sm:text-base mb-7">
+                <p class="text-slate-300 text-sm sm:text-base mb-7 text-justify">
                   Để lại thông tin bên dưới, Kế toán trưởng của An Tâm Kế Toán sẽ liên hệ tư vấn phương án tối ưu thuế miễn phí cho doanh nghiệp của bạn.
                 </p>
 
@@ -1237,7 +1212,7 @@
                     </div>
                     <div>
                       <h3 class="font-display font-bold text-lg text-sky-300">Đăng ký tư vấn thành công!</h3>
-                      <p id="form-success-text" class="text-sm text-slate-200 mt-1.5 leading-relaxed"></p>
+                      <p id="form-success-text" class="text-sm text-slate-200 mt-1.5 leading-relaxed text-justify"></p>
                       <button type="button" id="reset-form-btn" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 hover:text-white underline">
                         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                         <span>Gửi yêu cầu tư vấn khác</span>
@@ -1254,9 +1229,9 @@
                       <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
                         Họ và tên người liên hệ <span class="text-sky-400">*</span>
                       </label>
-                      <input type="text" id="fullName" name="fullName" required placeholder="Ví dụ: Nguyễn Minh Quân"
+                      <input type="text" id="fullName" name="fullName" required aria-invalid="false" placeholder="Ví dụ: Nguyễn Minh Quân"
                         class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-sky-400 focus:bg-white/15 transition-all" />
-                      <p id="error-fullName" class="hidden text-xs text-rose-300 mt-1.5 flex items-center gap-1" role="alert">
+                      <p id="error-fullName" class="hidden text-sm text-rose-300 mt-1.5 flex items-center gap-1" role="alert">
                         <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>Vui lòng nhập họ và tên (tối thiểu 2 ký tự).</span>
                       </p>
@@ -1268,13 +1243,13 @@
                         Số điện thoại / Zalo <span class="text-sky-400">*</span>
                       </label>
                       <div class="relative">
-                        <input type="tel" id="phone" name="phone" required inputmode="tel" placeholder="Ví dụ: 0909 888 686"
+                        <input type="tel" id="phone" name="phone" required inputmode="tel" aria-invalid="false" placeholder="Ví dụ: 0909 888 686"
                           class="w-full px-4 py-3.5 pr-10 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-sky-400 focus:bg-white/15 transition-all" />
                         <span id="phone-valid-icon" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-sky-400">
                           <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                         </span>
                       </div>
-                      <p id="error-phone" class="hidden text-xs text-rose-300 mt-1.5 flex items-center gap-1" role="alert">
+                      <p id="error-phone" class="hidden text-sm text-rose-300 mt-1.5 flex items-center gap-1" role="alert">
                         <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>Số điện thoại chưa hợp lệ (Đầu số 03, 05, 07, 08, 09 gồm 10 chữ số).</span>
                       </p>
@@ -1297,17 +1272,7 @@
                         Dịch vụ / Gói quan tâm <span class="text-sky-400">*</span>
                       </label>
                       <select id="serviceSelect" name="serviceSelect"
-                        class="w-full px-4 py-3.5 rounded-xl bg-navy-900 border border-white/15 text-white text-sm focus:outline-none focus:border-sky-400 transition-all">
-                        <option value="Kế toán thuế trọn gói">Kế toán thuế trọn gói</option>
-                        <option value="Gói Khởi Nghiệp">Gói Khởi Nghiệp</option>
-                        <option value="Gói Toàn Diện">Gói Toàn Diện (Phổ biến nhất)</option>
-                        <option value="Gói Doanh Nghiệp">Gói Doanh Nghiệp</option>
-                        <option value="Báo cáo tài chính cuối năm">Báo cáo tài chính cuối năm</option>
-                        <option value="Thành lập doanh nghiệp & GPKD">Thành lập doanh nghiệp & GPKD</option>
-                        <option value="Soát xét & Dọn dẹp sổ sách">Soát xét & Dọn dẹp sổ sách</option>
-                        <option value="Kế toán tiền lương & BHXH">Kế toán tiền lương & BHXH</option>
-                        <option value="Đại diện giải trình & Quyết toán thuế">Đại diện giải trình & Quyết toán thuế</option>
-                      </select>
+                        class="w-full px-4 py-3.5 rounded-xl bg-navy-900 border border-white/15 text-white text-sm focus:outline-none focus:border-sky-400 transition-all"></select>
                     </div>
                   </div>
 
@@ -1320,14 +1285,18 @@
                       class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-sky-400 focus:bg-white/15 transition-all"></textarea>
                   </div>
 
-                  <button type="submit" id="submit-btn"
-                    class="w-full py-4 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-base shadow-lg shadow-navy-950/40 transition-all flex items-center justify-center gap-2.5 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed">
-                    <i data-lucide="send" id="submit-icon-send" class="w-5 h-5"></i>
-                    <i data-lucide="loader-2" id="submit-icon-loading" class="w-5 h-5 animate-spin hidden"></i>
-                    <span id="submit-btn-text">Gửi Yêu Cầu Tư Vấn Miễn Phí</span>
+                  <button id="submit-btn" type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 px-6 rounded-xl transition disabled:opacity-70 disabled:cursor-not-allowed">
+                    <span id="submit-text">Nhận tư vấn &amp; báo giá</span>
+                    <span id="submit-icon" class="inline-flex items-center">
+                      <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </span>
+                    <span id="submit-spinner" class="hidden inline-flex items-center animate-spin">
+                      <i data-lucide="loader-2" class="w-4 h-4"></i>
+                    </span>
                   </button>
 
-                  <p class="text-xs text-slate-300 text-center flex items-center justify-center gap-1.5">
+                  <p class="text-sm text-slate-300 text-center flex items-center justify-center gap-1.5">
                     <i data-lucide="lock" class="w-3.5 h-3.5 text-sky-400"></i>
                     <span>Thông tin của bạn được bảo mật tuyệt đối theo chính sách bảo mật khách hàng.</span>
                   </p>
@@ -1358,16 +1327,16 @@
               <span class="font-display font-extrabold text-xl text-white leading-none">
                 An Tâm <span class="text-sky-400">Kế Toán</span>
               </span>
-              <span class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">
+              <span class="text-xs text-slate-400 uppercase tracking-wider mt-0.5">
                 Công Ty TNHH Dịch Vụ Kế Toán & Đại Lý Thuế An Tâm
               </span>
             </div>
           </a>
-          <p class="text-sm text-slate-400 leading-relaxed mb-6 max-w-md">
+          <p class="text-sm text-slate-400 leading-relaxed mb-6 max-w-xl text-justify">
             Chuyên cung cấp dịch vụ kế toán thuế trọn gói, lập báo cáo tài chính, tư vấn pháp lý doanh nghiệp và đại diện giải trình quyết toán thuế chuẩn mực tại TP. Hồ Chí Minh.
           </p>
           <div class="space-y-2.5 text-sm">
-            <p class="flex items-start gap-3">
+            <p class="flex items-start gap-3 text-justify">
               <i data-lucide="map-pin" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
               <span>Tầng 8, Tòa nhà Pearl Plaza, 561A Điện Biên Phủ, Phường Thạnh Mỹ Tây, TP. Hồ Chí Minh</span>
             </p>
@@ -1408,17 +1377,17 @@
             <li><a href="#bang-gia" class="hover:text-sky-400 transition-colors">Bảng giá dịch vụ mới nhất</a></li>
             <li><a href="#hoi-dap" class="hover:text-sky-400 transition-colors">Câu hỏi thường gặp (FAQ)</a></li>
           </ul>
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-1.5">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-sm space-y-1.5">
             <p class="font-bold text-white">Thời gian làm việc:</p>
-            <p class="text-slate-400">Thứ 2 – Thứ 6: 08:00 – 17:30</p>
-            <p class="text-slate-400">Thứ 7: 08:00 – 12:00</p>
+            <p class="text-slate-400">Thứ 2 - Thứ 6: 08:00 - 17:30</p>
+            <p class="text-slate-400">Thứ 7: 08:00 - 12:00</p>
           </div>
         </div>
 
       </div>
 
       <!-- Copyright -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
         <p>© 2026 Công Ty TNHH Dịch Vụ Kế Toán & Đại Lý Thuế An Tâm. Bảo lưu mọi quyền.</p>
         <div class="flex items-center gap-5">
           <a href="#lien-he" class="hover:text-slate-300 transition-colors">Chính sách bảo mật</a>
@@ -1431,7 +1400,7 @@
   <!-- ==========================================================================
        MODAL CHI TIẾT ĐẦU VIỆC DỊCH VỤ (ACCESSIBLE DIALOG)
        ========================================================================== -->
-  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div id="service-modal-panel" class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
       <button type="button" id="close-modal-btn" aria-label="Đóng hộp thoại chi tiết dịch vụ"
         class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
@@ -1451,19 +1420,19 @@
       <h3 id="modal-title" class="font-display font-extrabold text-xl sm:text-2xl text-navy-900 mb-2">
         Tên dịch vụ
       </h3>
-      <p id="modal-subtitle" class="text-sm text-slate-600 mb-5">
+      <p id="modal-subtitle" class="text-sm text-slate-600 mb-5 text-justify">
         Mô tả ngắn gọn
       </p>
 
       <div class="bg-blue-50/50 rounded-2xl p-5 border border-blue-100 mb-6">
-        <p class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-3">Chi tiết các hạng mục An Tâm Kế Toán thực hiện:</p>
+        <p class="text-sm font-bold uppercase tracking-wider text-navy-900 mb-3">Chi tiết các hạng mục An Tâm Kế Toán thực hiện:</p>
         <ul id="modal-tasks" class="space-y-2.5 text-sm text-slate-700">
           <!-- Render bằng JS -->
         </ul>
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div class="text-xs text-slate-500 flex items-center gap-1.5">
+        <div class="text-sm text-slate-500 flex items-center gap-1.5">
           <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
           <span>Chịu trách nhiệm giải trình 100%</span>
         </div>
@@ -1490,7 +1459,7 @@
     <a href="tel:0909888686" aria-label="Gọi ngay hotline 0909 888 686"
       class="relative pulse-ring flex items-center gap-2.5 px-4 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-xl transition-all hover:-translate-y-0.5">
       <i data-lucide="phone-call" class="w-5 h-5"></i>
-      <span class="text-xs sm:text-sm font-extrabold">0909 888 686</span>
+      <span class="text-sm font-extrabold">0909 888 686</span>
     </a>
   </div>
 
@@ -1506,7 +1475,6 @@
          ======================================================================== */
       const SERVICES_DATA = [
         {
-          title: 'Kế toán thuế trọn gói',
           sla: 'Báo cáo định kỳ trước ngày 20 hàng quý',
           subtitle: 'Thay thế hoàn toàn phòng kế toán nội bộ, kiểm soát chặt chẽ hóa đơn và nghĩa vụ thuế.',
           tasks: [
@@ -1518,7 +1486,6 @@
           ]
         },
         {
-          title: 'Báo cáo tài chính cuối năm',
           sla: 'Hoàn thành & nộp trước 31/03 hàng năm',
           subtitle: 'Hoàn thiện bộ hồ sơ tài chính cuối năm chuẩn xác, phục vụ cơ quan thuế và vay vốn ngân hàng.',
           tasks: [
@@ -1530,9 +1497,8 @@
           ]
         },
         {
-          title: 'Thành lập doanh nghiệp & GPKD',
           sla: 'Bàn giao GPKD & Con dấu trong 03 ngày làm việc',
-          subtitle: 'Thủ tục pháp lý khởi sự doanh nghiệp trọn gói — Cam kết không phát sinh chi phí ẩn.',
+          subtitle: 'Thủ tục pháp lý khởi sự doanh nghiệp trọn gói - Cam kết không phát sinh chi phí ẩn.',
           tasks: [
             'Tư vấn lựa chọn loại hình doanh nghiệp (TNHH, Cổ phần), đặt tên và tra cứu trùng lặp.',
             'Soạn thảo hồ sơ đăng ký kinh doanh và nộp tại Sở Kế hoạch & Đầu tư.',
@@ -1542,8 +1508,7 @@
           ]
         },
         {
-          title: 'Soát xét & Dọn dẹp sổ sách',
-          sla: 'Hoàn thiện hồ sơ trong 07 – 15 ngày làm việc',
+          sla: 'Hoàn thiện hồ sơ trong 07 - 15 ngày làm việc',
           subtitle: 'Khắc phục triệt để sai sót sổ sách các năm trước, sẵn sàng cho kỳ thanh tra quyết toán.',
           tasks: [
             'Kiểm tra sự khớp đúng giữa tờ khai thuế đã nộp với sổ sách kế toán các năm cũ.',
@@ -1554,7 +1519,6 @@
           ]
         },
         {
-          title: 'Kế toán tiền lương & BHXH',
           sla: 'Xử lý hồ sơ điện tử trong 24h làm việc',
           subtitle: 'Quản lý hồ sơ lao động, bảo hiểm xã hội và thuế thu nhập cá nhân đúng luật lao động.',
           tasks: [
@@ -1566,7 +1530,6 @@
           ]
         },
         {
-          title: 'Đại diện giải trình & Quyết toán thuế',
           sla: 'Đồng hành trực tiếp 1-1 suốt kỳ thanh tra',
           subtitle: 'Chuyên gia Đại lý Thuế trực tiếp làm việc với đoàn thanh tra, bảo vệ tối đa quyền lợi doanh nghiệp.',
           tasks: [
@@ -1579,43 +1542,62 @@
         }
       ];
 
+      const SERVICE_NAMES = Array.from(document.querySelectorAll('.service-card h3'))
+        .map(title => title.textContent.trim().replace(/\s+/g, ' '));
+
+      const PACKAGE_DATA = Array.from(document.querySelectorAll('[data-package-card]')).reduce((packages, card) => {
+        const packageId = card.dataset.packageCard;
+        const priceElement = card.querySelector('[data-monthly-price]');
+        packages[packageId] = {
+          name: card.querySelector('[data-package-name]').textContent.trim(),
+          monthlyPrice: Number(priceElement.dataset.monthlyPrice),
+          isFeatured: card.hasAttribute('data-package-featured')
+        };
+        return packages;
+      }, {});
+
+      const ESTIMATOR_ONLY_PACKAGE_NAMES = {
+        large: 'Gói Quy Mô Lớn'
+      };
+      const formatVND = amount => `${new Intl.NumberFormat('vi-VN').format(amount)}đ`;
+
       const ESTIMATOR_MATRIX = {
         trade: {
           label: 'Thương mại & Dịch vụ',
           volumes: {
             '0-20': {
-              price: '700.000đ',
-              tier: 'Gói Khởi Nghiệp',
+              price: 700000,
+              packageId: 'starter',
               benefits: [
                 'Kê khai thuế GTGT, TNCN & tạm tính TNDN hàng quý',
-                'Kiểm tra tính hợp lệ của 0 – 20 hóa đơn/tháng',
+                'Kiểm tra tính hợp lệ của 0 - 20 hóa đơn/tháng',
                 'Hạch toán sổ sách & lập Báo cáo tài chính cuối năm',
                 'Kế toán trưởng tư vấn tối ưu chi phí hợp lệ'
               ]
             },
             '21-60': {
-              price: '1.400.000đ',
-              tier: 'Gói Toàn Diện',
+              price: PACKAGE_DATA.comprehensive.monthlyPrice,
+              packageId: 'comprehensive',
               benefits: [
-                'Toàn bộ quyền lợi Gói Khởi Nghiệp',
+                `Toàn bộ quyền lợi ${PACKAGE_DATA.starter.name}`,
                 'Theo dõi công nợ phải thu/trả & nhập xuất tồn kho',
                 'Lập bảng lương & hồ sơ BHXH (dưới 15 nhân sự)',
                 'Cảnh báo rủi ro hóa đơn điện tử hàng tuần'
               ]
             },
             '61-150': {
-              price: '2.400.000đ',
-              tier: 'Gói Doanh Nghiệp',
+              price: 2400000,
+              packageId: 'enterprise',
               benefits: [
-                'Toàn bộ quyền lợi Gói Toàn Diện',
+                `Toàn bộ quyền lợi ${PACKAGE_DATA.comprehensive.name}`,
                 'Báo cáo quản trị doanh thu, chi phí & lãi lỗ hàng tháng',
                 'Hỗ trợ hồ sơ vay vốn ngân hàng & đối chiếu công nợ lớn',
                 'Chuyên viên phụ trách riêng & giải trình thuế trực tiếp'
               ]
             },
             '150+': {
-              price: '3.600.000đ',
-              tier: 'Gói Quy Mô Lớn',
+              price: 3600000,
+              packageId: 'large',
               benefits: [
                 'Kiểm soát chứng từ đa chi nhánh / đa điểm bán',
                 'Kế toán trưởng CPA rà soát chuyên sâu hàng tháng',
@@ -1629,8 +1611,9 @@
           label: 'Sản xuất & Xây dựng',
           volumes: {
             '0-20': {
-              price: '1.100.000đ',
-              tier: 'Gói Khởi Nghiệp SX-XD',
+              price: 1100000,
+              packageId: 'starter',
+              tierSuffix: ' SX-XD',
               benefits: [
                 'Kê khai thuế GTGT, TNCN & tạm tính TNDN hàng quý',
                 'Theo dõi nhập xuất tồn kho nguyên vật liệu cơ bản',
@@ -1639,8 +1622,9 @@
               ]
             },
             '21-60': {
-              price: '2.000.000đ',
-              tier: 'Gói Toàn Diện SX-XD',
+              price: 2000000,
+              packageId: 'comprehensive',
+              tierSuffix: ' SX-XD',
               benefits: [
                 'Xây dựng bảng định mức nguyên vật liệu (BOM)',
                 'Tính giá thành sản phẩm / từng hạng mục công trình',
@@ -1649,8 +1633,9 @@
               ]
             },
             '61-150': {
-              price: '3.200.000đ',
-              tier: 'Gói Doanh Nghiệp SX-XD',
+              price: 3200000,
+              packageId: 'enterprise',
+              tierSuffix: ' SX-XD',
               benefits: [
                 'Quản trị giá thành chi tiết theo từng dự án / phân xưởng',
                 'Kiểm soát chi phí nhân công thời vụ & hồ sơ BHXH',
@@ -1659,8 +1644,9 @@
               ]
             },
             '150+': {
-              price: '4.500.000đ',
-              tier: 'Gói Quy Mô Lớn SX-XD',
+              price: 4500000,
+              packageId: 'large',
+              tierSuffix: ' SX-XD',
               benefits: [
                 'Hệ thống kế toán quản trị chuyên sâu cho nhà máy/tổng thầu',
                 'Soát xét định kỳ hàng tháng bởi Kế toán trưởng CPA',
@@ -1674,8 +1660,9 @@
           label: 'Xuất nhập khẩu',
           volumes: {
             '0-20': {
-              price: '1.200.000đ',
-              tier: 'Gói Khởi Nghiệp XNK',
+              price: 1200000,
+              packageId: 'starter',
+              tierSuffix: ' XNK',
               benefits: [
                 'Hạch toán tờ khai hải quan, thuế nhập khẩu & GTGT hàng NK',
                 'Theo dõi chênh lệch tỷ giá ngoại tệ theo chuẩn mực kế toán',
@@ -1684,18 +1671,20 @@
               ]
             },
             '21-60': {
-              price: '2.200.000đ',
-              tier: 'Gói Toàn Diện XNK',
+              price: 2200000,
+              packageId: 'comprehensive',
+              tierSuffix: ' XNK',
               benefits: [
-                'Toàn bộ quyền lợi Gói Khởi Nghiệp XNK',
+                `Toàn bộ quyền lợi ${PACKAGE_DATA.starter.name} XNK`,
                 'Tính giá vốn hàng nhập khẩu & quản lý tồn kho chi tiết',
                 'Rà soát điều kiện áp dụng thuế suất GTGT 0% hàng xuất khẩu',
                 'Lập bảng lương, BHXH & báo cáo quản trị hàng quý'
               ]
             },
             '61-150': {
-              price: '3.500.000đ',
-              tier: 'Gói Doanh Nghiệp XNK',
+              price: 3500000,
+              packageId: 'enterprise',
+              tierSuffix: ' XNK',
               benefits: [
                 'Chuẩn hóa hồ sơ chứng từ phục vụ hoàn thuế GTGT hàng XK',
                 'Đối chiếu số liệu tờ khai hải quan & sổ phụ ngân hàng ngoại tệ',
@@ -1704,8 +1693,9 @@
               ]
             },
             '150+': {
-              price: '4.800.000đ',
-              tier: 'Gói Quy Mô Lớn XNK',
+              price: 4800000,
+              packageId: 'large',
+              tierSuffix: ' XNK',
               benefits: [
                 'Quản trị kế toán xuất nhập khẩu & logistics đa quốc gia',
                 'Thẩm định hồ sơ hoàn thuế GTGT định kỳ hàng quý',
@@ -1717,25 +1707,13 @@
         }
       };
 
-      const PRICING_PLANS = {
-        quarterly: {
-          starter: { price: '600.000đ', note: 'Thanh toán định kỳ 1.800.000đ / quý' },
-          comprehensive: { price: '1.400.000đ', note: 'Thanh toán định kỳ 4.200.000đ / quý' },
-          enterprise: { price: '2.800.000đ', note: 'Thanh toán định kỳ 8.400.000đ / quý' }
-        },
-        annual: {
-          starter: { price: '510.000đ', note: 'Thanh toán 6.120.000đ / năm (Tiết kiệm 1.080.000đ)' },
-          comprehensive: { price: '1.190.000đ', note: 'Thanh toán 14.280.000đ / năm (Tiết kiệm 2.520.000đ)' },
-          enterprise: { price: '2.380.000đ', note: 'Thanh toán 28.560.000đ / năm (Tiết kiệm 5.040.000đ)' }
-        }
-      };
-
       /* ========================================================================
          2. APPLICATION STATE
          ======================================================================== */
       const state = {
         isMobileMenuOpen: false,
         activeModalServiceIndex: null,
+        modalTrigger: null,
         estimator: {
           industry: 'trade',
           volume: '0-20'
@@ -1751,7 +1729,7 @@
         progressBar: document.getElementById('scroll-progress-bar'),
         navbar: document.getElementById('navbar'),
         navLinks: document.querySelectorAll('.nav-link'),
-        sections: document.querySelectorAll('section[id]'),
+        sections: document.querySelectorAll('section[id], #lien-he'),
         mobileMenuBtn: document.getElementById('mobile-menu-btn'),
         mobileDrawer: document.getElementById('mobile-drawer'),
         mobileBackdrop: document.getElementById('mobile-backdrop'),
@@ -1768,7 +1746,7 @@
         modalTasks: document.getElementById('modal-tasks'),
         modalCtaBtn: document.getElementById('modal-cta-btn'),
         // Estimator
-        estIndustryBtns: document.querySelectorAll('.est-industry-btn'),
+        sectorBtns: document.querySelectorAll('.sector-btn'),
         estVolumeBtns: document.querySelectorAll('.est-volume-btn'),
         estTierBadge: document.getElementById('est-tier-badge'),
         estPriceDisplay: document.getElementById('est-price-display'),
@@ -1778,12 +1756,7 @@
         // Pricing
         billingToggleBtns: document.querySelectorAll('.billing-toggle-btn'),
         pricingGrid: document.getElementById('pricing-grid'),
-        priceStarter: document.getElementById('price-starter'),
-        noteStarter: document.getElementById('billing-note-starter'),
-        priceComprehensive: document.getElementById('price-comprehensive'),
-        noteComprehensive: document.getElementById('billing-note-comprehensive'),
-        priceEnterprise: document.getElementById('price-enterprise'),
-        noteEnterprise: document.getElementById('billing-note-enterprise'),
+        packageCards: document.querySelectorAll('[data-package-card]'),
         // Form
         form: document.getElementById('consultation-form'),
         fullName: document.getElementById('fullName'),
@@ -1795,76 +1768,125 @@
         errorPhone: document.getElementById('error-phone'),
         phoneValidIcon: document.getElementById('phone-valid-icon'),
         submitBtn: document.getElementById('submit-btn'),
-        submitIconSend: document.getElementById('submit-icon-send'),
-        submitIconLoading: document.getElementById('submit-icon-loading'),
-        submitBtnText: document.getElementById('submit-btn-text'),
+        submitIcon: document.getElementById('submit-icon'),
+        submitSpinner: document.getElementById('submit-spinner'),
+        submitText: document.getElementById('submit-text'),
         formSuccessBox: document.getElementById('form-success-box'),
         formSuccessText: document.getElementById('form-success-text'),
         resetFormBtn: document.getElementById('reset-form-btn')
       };
+
+      function renderIcons() {
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      }
+
+      function renderPackageNames() {
+        dom.packageCards.forEach(card => {
+          const packageData = PACKAGE_DATA[card.dataset.packageCard];
+          card.querySelector('[data-package-action]').textContent = packageData.name;
+        });
+
+        document.querySelectorAll('[data-package-name-ref]').forEach(element => {
+          element.textContent = PACKAGE_DATA[element.dataset.packageNameRef].name;
+        });
+      }
+
+      function renderServiceOptions() {
+        const options = [
+          { name: SERVICE_NAMES[0] },
+          ...Object.values(PACKAGE_DATA).map(packageData => ({
+            name: packageData.name,
+            isFeatured: packageData.isFeatured
+          })),
+          ...SERVICE_NAMES.slice(1).map(name => ({ name }))
+        ];
+
+        options.forEach(({ name, isFeatured }) => {
+          const option = document.createElement('option');
+          option.value = name;
+          option.textContent = `${name}${isFeatured ? ' (Phổ biến nhất)' : ''}`;
+          dom.serviceSelect.appendChild(option);
+        });
+      }
 
       /* ========================================================================
          4. EVENT HANDLERS & UI CONTROLLERS
          ======================================================================== */
 
       // 4.1 Scroll Progress Bar, Navbar Glassmorphism, Scroll Spy & Back-to-top
+      let scrollFramePending = false;
+
       function handleScroll() {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
-        dom.progressBar.style.width = `${progress}%`;
+        if (scrollFramePending) return;
+        scrollFramePending = true;
 
-        // Glassmorphism shrink
-        if (scrollTop > 28) {
-          dom.navbar.classList.add('navbar-scrolled', 'py-3');
-          dom.navbar.classList.remove('py-4');
-        } else {
-          dom.navbar.classList.remove('navbar-scrolled', 'py-3');
-          dom.navbar.classList.add('py-4');
-        }
+        window.requestAnimationFrame(() => {
+          scrollFramePending = false;
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+          dom.progressBar.style.width = `${progress}%`;
 
-        // Back to top visibility
-        if (scrollTop > 450) {
-          dom.backToTopBtn.classList.remove('hidden');
-          dom.backToTopBtn.classList.add('flex');
-        } else {
-          dom.backToTopBtn.classList.add('hidden');
-          dom.backToTopBtn.classList.remove('flex');
-        }
-
-        // Scroll Spy
-        let activeId = '';
-        dom.sections.forEach(sec => {
-          const top = sec.offsetTop - 150;
-          if (scrollTop >= top) {
-            activeId = sec.getAttribute('id');
+          // Glassmorphism shrink
+          if (scrollTop > 28) {
+            dom.navbar.classList.add('navbar-scrolled', 'py-3');
+            dom.navbar.classList.remove('py-4');
+          } else {
+            dom.navbar.classList.remove('navbar-scrolled', 'py-3');
+            dom.navbar.classList.add('py-4');
           }
-        });
 
-        dom.navLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+          // Back to top visibility
+          if (scrollTop > 450) {
+            dom.backToTopBtn.classList.remove('hidden');
+            dom.backToTopBtn.classList.add('flex');
+          } else {
+            dom.backToTopBtn.classList.add('hidden');
+            dom.backToTopBtn.classList.remove('flex');
+          }
+
+          // Scroll Spy
+          let activeId = '';
+          dom.sections.forEach(sec => {
+            const activationOffset = sec.id === 'lien-he' ? 200 : 150;
+            const top = sec.offsetTop - activationOffset;
+            if (scrollTop >= top) {
+              activeId = sec.getAttribute('id');
+            }
+          });
+
+          if (docHeight > 0 && scrollTop >= docHeight - 1) {
+            activeId = 'lien-he';
+          }
+
+          dom.navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+          });
         });
       }
 
       // 4.2 Mobile Drawer Menu Controller
-      function setMobileMenu(open) {
-        state.isMobileMenuOpen = open;
-        dom.mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      function toggleMobileMenu(isOpen) {
+        state.isMobileMenuOpen = isOpen;
+        dom.mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        dom.mobileDrawer.inert = !isOpen;
 
-        if (open) {
-          dom.mobileBackdrop.classList.remove('hidden');
-          dom.mobileDrawer.classList.remove('translate-x-full');
-          dom.iconMenuOpen.classList.add('hidden');
-          dom.iconMenuClose.classList.remove('hidden');
+        dom.mobileBackdrop.classList.toggle('hidden', !isOpen);
+        dom.mobileDrawer.classList.toggle('translate-x-full', !isOpen);
+        dom.iconMenuOpen.classList.toggle('hidden', isOpen);
+        dom.iconMenuOpen.classList.toggle('inline-flex', !isOpen);
+        dom.iconMenuClose.classList.toggle('hidden', !isOpen);
+        dom.iconMenuClose.classList.toggle('inline-flex', isOpen);
+
+        if (isOpen) {
           document.body.style.overflow = 'hidden';
         } else {
-          dom.mobileBackdrop.classList.add('hidden');
-          dom.mobileDrawer.classList.add('translate-x-full');
-          dom.iconMenuOpen.classList.remove('hidden');
-          dom.iconMenuClose.classList.add('hidden');
           if (state.activeModalServiceIndex === null) {
             document.body.style.overflow = '';
           }
+          dom.mobileMenuBtn.focus();
         }
       }
 
@@ -1874,7 +1896,8 @@
         if (!service) return;
 
         state.activeModalServiceIndex = index;
-        dom.modalTitle.textContent = service.title;
+        state.modalTrigger = document.activeElement;
+        dom.modalTitle.textContent = SERVICE_NAMES[index];
         dom.modalSla.textContent = service.sla;
         dom.modalSubtitle.textContent = service.subtitle;
         dom.modalTasks.innerHTML = service.tasks.map(task => `
@@ -1887,7 +1910,7 @@
         dom.serviceModal.classList.remove('hidden');
         dom.serviceModal.classList.add('flex');
         document.body.style.overflow = 'hidden';
-        lucide.createIcons();
+        renderIcons();
         dom.closeModalBtn.focus();
       }
 
@@ -1895,8 +1918,37 @@
         state.activeModalServiceIndex = null;
         dom.serviceModal.classList.add('hidden');
         dom.serviceModal.classList.remove('flex');
+        const modalTrigger = state.modalTrigger;
+        state.modalTrigger = null;
+        if (modalTrigger && modalTrigger.isConnected && typeof modalTrigger.focus === 'function') {
+          modalTrigger.focus();
+        }
         if (!state.isMobileMenuOpen) {
           document.body.style.overflow = '';
+        }
+      }
+
+      function keepFocusInsideModal(event) {
+        if (state.activeModalServiceIndex === null || event.key !== 'Tab') return;
+
+        const focusableElements = Array.from(dom.serviceModal.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(element => element.getClientRects().length > 0);
+        if (focusableElements.length === 0) {
+          event.preventDefault();
+          return;
+        }
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        const focusIsOutsideModal = !dom.serviceModal.contains(document.activeElement);
+
+        if (event.shiftKey && (document.activeElement === firstElement || focusIsOutsideModal)) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (!event.shiftKey && (document.activeElement === lastElement || focusIsOutsideModal)) {
+          event.preventDefault();
+          firstElement.focus();
         }
       }
 
@@ -1923,20 +1975,17 @@
         const plan = industryObj.volumes[volume];
 
         // Update Industry Buttons UI
-        dom.estIndustryBtns.forEach(btn => {
-          const isSelected = btn.dataset.industry === industry;
-          btn.setAttribute('aria-checked', String(isSelected));
-          const icon = btn.querySelector('i');
-          const radioDot = btn.querySelector('span');
+        dom.sectorBtns.forEach(btn => {
+          const isActive = btn.dataset.sector === state.estimator.industry;
+          btn.setAttribute('aria-checked', String(isActive));
+          btn.classList.toggle('border-blue-600', isActive);
+          btn.classList.toggle('bg-blue-50/70', isActive);
+          btn.classList.toggle('border-slate-200', !isActive);
 
-          if (isSelected) {
-            btn.className = 'est-industry-btn p-4 rounded-2xl border-2 border-blue-600 bg-blue-600/5 text-left transition-all';
-            if (icon) icon.className = 'w-5 h-5 text-blue-600';
-            if (radioDot) radioDot.className = 'w-4 h-4 rounded-full border-4 border-blue-600 bg-white';
-          } else {
-            btn.className = 'est-industry-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white text-left transition-all';
-            if (icon) icon.className = 'w-5 h-5 text-slate-500';
-            if (radioDot) radioDot.className = 'w-4 h-4 rounded-full border-2 border-slate-300 bg-white';
+          const checkIconWrap = btn.querySelector('[data-check-icon]');
+          if (checkIconWrap) {
+            checkIconWrap.classList.toggle('opacity-100', isActive);
+            checkIconWrap.classList.toggle('opacity-0', !isActive);
           }
         });
 
@@ -1950,8 +1999,11 @@
         });
 
         // Update Result Panel
-        dom.estTierBadge.textContent = plan.tier;
-        dom.estPriceDisplay.textContent = plan.price;
+        const packageName = plan.packageId === 'large'
+          ? ESTIMATOR_ONLY_PACKAGE_NAMES.large
+          : PACKAGE_DATA[plan.packageId].name;
+        dom.estTierBadge.textContent = `${packageName}${plan.tierSuffix || ''}`;
+        dom.estPriceDisplay.textContent = formatVND(plan.price);
         dom.estSummaryText.textContent = `Áp dụng cho lĩnh vực ${industryObj.label} (${volume} hóa đơn/tháng).`;
         dom.estBenefitsList.innerHTML = plan.benefits.map(item => `
           <li class="flex items-start gap-2.5">
@@ -1960,7 +2012,7 @@
           </li>
         `).join('');
 
-        lucide.createIcons();
+        renderIcons();
       }
 
       // 4.6 Pricing Cycle Toggle Controller (Quý vs Năm -15%)
@@ -1978,15 +2030,22 @@
 
         dom.pricingGrid.style.opacity = '0.4';
         setTimeout(() => {
-          const plans = PRICING_PLANS[cycle];
-          dom.priceStarter.textContent = plans.starter.price;
-          dom.noteStarter.textContent = plans.starter.note;
+          if (state.billingCycle !== cycle) return;
 
-          dom.priceComprehensive.textContent = plans.comprehensive.price;
-          dom.noteComprehensive.textContent = plans.comprehensive.note;
+          dom.packageCards.forEach(card => {
+            const packageData = PACKAGE_DATA[card.dataset.packageCard];
+            const monthlyPrice = cycle === 'annual'
+              ? Math.round(packageData.monthlyPrice * 0.85)
+              : packageData.monthlyPrice;
+            const billingPeriod = cycle === 'annual' ? 12 : 3;
+            const periodTotal = monthlyPrice * billingPeriod;
+            const note = cycle === 'annual'
+              ? `Thanh toán ${formatVND(periodTotal)} / năm (Tiết kiệm ${formatVND(packageData.monthlyPrice * 12 - periodTotal)})`
+              : `Thanh toán định kỳ ${formatVND(periodTotal)} / quý`;
 
-          dom.priceEnterprise.textContent = plans.enterprise.price;
-          dom.noteEnterprise.textContent = plans.enterprise.note;
+            card.querySelector('[data-monthly-price]').textContent = formatVND(monthlyPrice);
+            card.querySelector('[data-billing-note]').textContent = note;
+          });
 
           dom.pricingGrid.style.opacity = '1';
         }, 140);
@@ -1998,6 +2057,15 @@
         return /^(03|05|07|08|09)\d{8}$/.test(cleaned);
       }
 
+      function updateFieldAria(input, errorElement, isInvalid) {
+        input.setAttribute('aria-invalid', String(isInvalid));
+        if (isInvalid) {
+          input.setAttribute('aria-describedby', errorElement.id);
+        } else {
+          input.removeAttribute('aria-describedby');
+        }
+      }
+
       function validatePhoneField(showError = true) {
         const value = dom.phone.value.trim();
         const valid = isValidVietnamPhone(value);
@@ -2007,16 +2075,16 @@
           dom.phone.classList.remove('border-rose-400');
           dom.phone.classList.add('border-sky-400');
           dom.phoneValidIcon.classList.remove('hidden');
+          updateFieldAria(dom.phone, dom.errorPhone, false);
         } else {
           dom.phoneValidIcon.classList.add('hidden');
           dom.phone.classList.remove('border-sky-400');
-          if (showError && value.length > 0) {
-            dom.errorPhone.classList.remove('hidden');
-            dom.phone.classList.add('border-rose-400');
-          } else if (showError && value.length === 0) {
+          const shouldShowError = showError || !dom.errorPhone.classList.contains('hidden');
+          if (shouldShowError) {
             dom.errorPhone.classList.remove('hidden');
             dom.phone.classList.add('border-rose-400');
           }
+          updateFieldAria(dom.phone, dom.errorPhone, shouldShowError);
         }
         return valid;
       }
@@ -2030,7 +2098,19 @@
           dom.errorFullName.classList.remove('hidden');
           dom.fullName.classList.add('border-rose-400');
         }
+        updateFieldAria(dom.fullName, dom.errorFullName, !valid);
         return valid;
+      }
+
+      function setFormLoading(isLoading) {
+        dom.submitBtn.disabled = isLoading;
+        dom.submitText.textContent = isLoading ? 'Đang gửi thông tin...' : 'Nhận tư vấn & báo giá';
+
+        dom.submitIcon.classList.toggle('hidden', isLoading);
+        dom.submitIcon.classList.toggle('inline-flex', !isLoading);
+
+        dom.submitSpinner.classList.toggle('hidden', !isLoading);
+        dom.submitSpinner.classList.toggle('inline-flex', isLoading);
       }
 
       function handleFormSubmit(e) {
@@ -2039,28 +2119,39 @@
         const isPhoneOk = validatePhoneField(true);
         if (!isNameOk || !isPhoneOk) return;
 
-        // Trạng thái Loading chuyên nghiệp
-        dom.submitBtn.disabled = true;
-        dom.submitIconSend.classList.add('hidden');
-        dom.submitIconLoading.classList.remove('hidden');
-        dom.submitBtnText.textContent = 'Đang gửi yêu cầu tư vấn...';
+        setFormLoading(true);
 
+        // Bản demo: setTimeout chỉ mô phỏng gửi form thành công.
+        // TODO: Thay bằng fetch() tới API/endpoint thật trước khi đưa vào production.
         setTimeout(() => {
           const clientName = dom.fullName.value.trim();
           const clientPhone = dom.phone.value.trim();
           const selectedService = dom.serviceSelect.value;
 
-          dom.formSuccessText.innerHTML = `Cảm ơn <strong>${clientName}</strong> đã đăng ký tư vấn hạng mục <strong>"${selectedService}"</strong>. Kế toán trưởng của An Tâm Kế Toán sẽ liên hệ qua số <strong>${clientPhone}</strong> trong vòng 15 phút làm việc.`;
+          const successText = dom.formSuccessText;
+          successText.textContent = '';
+          successText.appendChild(document.createTextNode('Cảm ơn '));
+
+          const clientNameElement = document.createElement('strong');
+          clientNameElement.textContent = clientName;
+          successText.appendChild(clientNameElement);
+          successText.appendChild(document.createTextNode(' đã đăng ký tư vấn hạng mục "'));
+
+          const selectedServiceElement = document.createElement('strong');
+          selectedServiceElement.textContent = selectedService;
+          successText.appendChild(selectedServiceElement);
+          successText.appendChild(document.createTextNode('". Kế toán trưởng của An Tâm Kế Toán sẽ liên hệ qua số '));
+
+          const clientPhoneElement = document.createElement('strong');
+          clientPhoneElement.textContent = clientPhone;
+          successText.appendChild(clientPhoneElement);
+          successText.appendChild(document.createTextNode(' trong vòng 15 phút làm việc.'));
 
           dom.form.classList.add('hidden');
           dom.formSuccessBox.classList.remove('hidden');
 
-          // Khôi phục nút submit
-          dom.submitBtn.disabled = false;
-          dom.submitIconSend.classList.remove('hidden');
-          dom.submitIconLoading.classList.add('hidden');
-          dom.submitBtnText.textContent = 'Gửi Yêu Cầu Tư Vấn Miễn Phí';
-          lucide.createIcons();
+          setFormLoading(false);
+          renderIcons();
         }, 700);
       }
 
@@ -2091,7 +2182,10 @@
          5. INITIALIZATION & EVENT BINDINGS
          ======================================================================== */
       function init() {
-        lucide.createIcons();
+        renderIcons();
+        renderPackageNames();
+        renderServiceOptions();
+        renderPricingCycle(state.billingCycle);
         renderEstimator();
 
         // Scroll & Back-to-top
@@ -2102,10 +2196,10 @@
         });
 
         // Mobile Drawer Events
-        dom.mobileMenuBtn.addEventListener('click', () => setMobileMenu(!state.isMobileMenuOpen));
-        dom.mobileBackdrop.addEventListener('click', () => setMobileMenu(false));
+        dom.mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(!state.isMobileMenuOpen));
+        dom.mobileBackdrop.addEventListener('click', () => toggleMobileMenu(false));
         dom.mobileNavLinks.forEach(link => {
-          link.addEventListener('click', () => setMobileMenu(false));
+          link.addEventListener('click', () => toggleMobileMenu(false));
         });
 
         // Service Modal Events
@@ -2119,23 +2213,24 @@
           if (e.target === dom.serviceModal) closeServiceModal();
         });
         dom.modalCtaBtn.addEventListener('click', () => {
-          const service = SERVICES_DATA[state.activeModalServiceIndex];
+          const serviceIndex = state.activeModalServiceIndex;
           closeServiceModal();
-          if (service) scrollToFormWithSelection(service.title);
+          if (serviceIndex !== null) scrollToFormWithSelection(SERVICE_NAMES[serviceIndex]);
         });
 
         // Global Escape key handler (closes Drawer or Modal)
         document.addEventListener('keydown', (e) => {
+          keepFocusInsideModal(e);
           if (e.key === 'Escape') {
             if (state.activeModalServiceIndex !== null) closeServiceModal();
-            if (state.isMobileMenuOpen) setMobileMenu(false);
+            if (state.isMobileMenuOpen) toggleMobileMenu(false);
           }
         });
 
         // Interactive Fee Estimator Events
-        dom.estIndustryBtns.forEach(btn => {
+        dom.sectorBtns.forEach(btn => {
           btn.addEventListener('click', () => {
-            state.estimator.industry = btn.dataset.industry;
+            state.estimator.industry = btn.dataset.sector;
             renderEstimator();
           });
         });
@@ -2149,8 +2244,12 @@
           const { industry, volume } = state.estimator;
           const industryObj = ESTIMATOR_MATRIX[industry];
           const plan = industryObj.volumes[volume];
-          const noteSummary = `Ước tính phí: ${plan.price}/tháng (${plan.tier}) — Lĩnh vực: ${industryObj.label}, Quy mô: ${volume} hóa đơn/tháng.`;
-          scrollToFormWithSelection('Kế toán thuế trọn gói', noteSummary);
+          const packageName = plan.packageId === 'large'
+            ? ESTIMATOR_ONLY_PACKAGE_NAMES.large
+            : PACKAGE_DATA[plan.packageId].name;
+          const tier = `${packageName}${plan.tierSuffix || ''}`;
+          const noteSummary = `Ước tính phí: ${formatVND(plan.price)}/tháng (${tier}) - Lĩnh vực: ${industryObj.label}, Quy mô: ${volume} hóa đơn/tháng.`;
+          scrollToFormWithSelection(SERVICE_NAMES[0], noteSummary);
         });
 
         // Pricing Cycle Toggle & Select Package Events
@@ -2160,7 +2259,8 @@
         document.querySelectorAll('.select-package-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const cycleLabel = state.billingCycle === 'annual' ? 'Thanh toán theo Năm (-15%)' : 'Thanh toán theo Quý';
-            scrollToFormWithSelection(btn.dataset.package, `Quan tâm ${btn.dataset.package} (${cycleLabel}).`);
+            const packageName = PACKAGE_DATA[btn.dataset.package].name;
+            scrollToFormWithSelection(packageName, `Quan tâm ${packageName} (${cycleLabel}).`);
           });
         });
 
@@ -2193,8 +2293,15 @@
         dom.form.addEventListener('submit', handleFormSubmit);
         dom.resetFormBtn.addEventListener('click', () => {
           dom.form.reset();
+          dom.errorFullName.classList.add('hidden');
+          dom.errorPhone.classList.add('hidden');
+          dom.fullName.classList.remove('border-rose-400');
+          dom.fullName.setAttribute('aria-invalid', 'false');
+          dom.fullName.removeAttribute('aria-describedby');
           dom.phoneValidIcon.classList.add('hidden');
           dom.phone.classList.remove('border-sky-400', 'border-rose-400');
+          dom.phone.setAttribute('aria-invalid', 'false');
+          dom.phone.removeAttribute('aria-describedby');
           dom.formSuccessBox.classList.add('hidden');
           dom.form.classList.remove('hidden');
         });
