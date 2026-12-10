@@ -185,6 +185,11 @@ html[data-theme="dark"] .navbar-scrolled {
   border-bottom-color: rgb(51 65 85 / 90%) !important;
 }
 
+#mobile-backdrop,
+#mobile-drawer {
+  top: var(--mobile-menu-top, 72px);
+}
+
 html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
 html[data-theme="dark"] select,
 html[data-theme="dark"] textarea {
