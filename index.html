@@ -6,12 +6,12 @@
   <title>An Tâm Kế Toán - Giải Pháp Kế Toán & Đại Lý Thuế Trọn Gói</title>
   <meta name="description" content="Dịch vụ kế toán thuế trọn gói, báo cáo tài chính cuối năm, thành lập doanh nghiệp chuẩn mực số liệu, vững vàng pháp lý cho SME & Startup." />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- GOOGLE FONTS | Thư viện phông chữ: Plus Jakarta Sans và Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind Play CDN chỉ dành cho prototype; khi triển khai thật, hãy build CSS. -->
+  <!-- TAILWIND CDN | Chỉ dùng cho bản mẫu; khi triển khai thực tế, hãy biên dịch CSS. -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -44,13 +44,13 @@
     }
   </script>
 
-  <!-- Lucide Icons CDN: ghim phiên bản để tránh thay đổi ngoài ý muốn. -->
+  <!-- Thư viện biểu tượng Lucide CDN: cố định phiên bản để tránh thay đổi ngoài ý muốn. -->
   <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
   <script>document.documentElement.classList.add('js');</script>
 
   <style>
     /* ==========================================================================
-       1. BASE, CUSTOM SCROLLBAR & ACCESSIBILITY
+       1. BASE & ACCESSIBILITY | NỀN TẢNG & HỖ TRỢ TRUY CẬP
        ========================================================================== */
     html, body {
       overflow-x: hidden;
@@ -67,29 +67,14 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Custom Scrollbar tinh tế */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #94A3B8;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #2563EB;
-    }
-
-    /* Focus-visible chuẩn A11y */
+    /* Viền báo vị trí đang thao tác, hỗ trợ truy cập bằng bàn phím */
     :focus-visible {
       outline: 2px solid #2563EB;
       outline-offset: 2px;
     }
 
     /* ==========================================================================
-       2. SCROLL REVEAL & STAGGERED ANIMATIONS
+       2. SCROLL REVEAL | HIỆU ỨNG HIỆN DẦN KHI CUỘN
        ========================================================================== */
     .js .reveal {
       opacity: 0;
@@ -114,7 +99,7 @@
     .delay-500 { transition-delay: 500ms; }
 
     /* ==========================================================================
-       3. KEYFRAMES & MICRO-INTERACTIONS
+       3. MOTION EFFECTS | HIỆU ỨNG CHUYỂN ĐỘNG NHỎ
        ========================================================================== */
     @keyframes floatReverse {
       0%, 100% { transform: translateY(0px); }
@@ -140,16 +125,8 @@
     }
 
     /* ==========================================================================
-       4. NAVBAR GLASSMORPHISM & ACTIVE SCROLL SPY
+       4. NAVIGATION & SCROLL SPY | THANH ĐIỀU HƯỚNG & THEO DÕI MỤC ĐANG XEM
        ========================================================================== */
-    .navbar-scrolled {
-      background-color: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 8px 30px -6px rgba(15, 23, 42, 0.08);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-    }
-
     .nav-link {
       position: relative;
     }
@@ -174,7 +151,7 @@
     }
 
     /* ==========================================================================
-       5. CARDS & CSS GRID FAQ ACCORDION
+       5. SERVICE CARDS & FAQ ACCORDION | THẺ DỊCH VỤ & HỎI ĐÁP MỞ RỘNG
        ========================================================================== */
     .service-card {
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -226,26 +203,28 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js"></script>
 </head>
 <body class="antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- Skip to content link cho trình đọc màn hình / bàn phím -->
+  <!-- SKIP TO CONTENT LINK | Liên kết bỏ qua điều hướng, hỗ trợ bàn phím và trình đọc màn hình -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-navy-900 focus:text-white focus:font-semibold">
     Bỏ qua điều hướng, đi tới nội dung chính
   </a>
 
-  <!-- Thanh tiến trình đọc trang (Scroll Progress Bar) -->
+  <!-- Thanh tiến trình cuộn trang -->
   <div class="fixed top-0 left-0 right-0 h-1 z-[60] bg-transparent pointer-events-none" aria-hidden="true">
     <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-navy-700 via-blue-600 to-sky-400 transition-[width] duration-75"></div>
   </div>
 
   <!-- ==========================================================================
-       HEADER & GLASSMORPHISM NAVIGATION
+       HEADER & NAVIGATION | ĐẦU TRANG & THANH ĐIỀU HƯỚNG
        ========================================================================== -->
   <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 bg-white/85 backdrop-blur-md border-b border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between">
-        <!-- Brand Logo -->
+        <!-- Logo thương hiệu -->
         <a href="#top" class="flex items-center gap-3 group rounded-xl" aria-label="An Tâm Kế Toán - Trang chủ">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 to-blue-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
             <i data-lucide="shield-check" class="w-6 h-6 text-sky-400"></i>
@@ -260,8 +239,9 @@
           </div>
         </a>
 
-        <!-- Desktop Navigation -->
+        <!-- Menu điều hướng trên máy tính -->
         <nav class="hidden lg:flex items-center gap-7" aria-label="Menu điều hướng chính">
+          <a href="about.html" class="nav-link text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">Về chúng tôi</a>
           <a href="#dich-vu" class="nav-link text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">Dịch vụ</a>
           <a href="#uoc-tinh-phi" class="nav-link text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">Ước tính phí</a>
           <a href="#quy-trinh" class="nav-link text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">Quy trình</a>
@@ -270,7 +250,7 @@
           <a href="#lien-he" class="nav-link text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">Liên hệ</a>
         </nav>
 
-        <!-- Actions & Mobile Drawer Button -->
+        <!-- Nhóm thao tác và nút mở menu trên điện thoại -->
         <div class="flex items-center gap-3">
           <a href="tel:0909888686" class="hidden xl:flex items-center gap-2 text-sm font-semibold text-navy-900 hover:text-blue-600 transition-colors mr-1 rounded-lg px-2 py-1">
             <span class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
@@ -284,7 +264,13 @@
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
 
-          <!-- Mobile Hamburger Button -->
+          <button type="button" data-theme-toggle aria-label="Chuyển sang giao diện tối" title="Chuyển sang giao diện tối" aria-pressed="false"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100">
+            <i data-lucide="moon" data-theme-icon="light" class="h-5 w-5" aria-hidden="true"></i>
+            <i data-lucide="sun" data-theme-icon="dark" class="h-5 w-5" aria-hidden="true"></i>
+          </button>
+
+          <!-- Nút mở menu trên điện thoại -->
           <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer"
             class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
             <span id="icon-menu-open" class="inline-flex items-center justify-center">
@@ -300,10 +286,14 @@
 
   </header>
 
-  <!-- Mobile Drawer Menu + Backdrop -->
+  <!-- Menu trượt trên điện thoại và lớp phủ -->
   <div id="mobile-backdrop" class="fixed inset-0 top-[72px] bg-navy-950/50 backdrop-blur-sm hidden lg:hidden z-40" aria-hidden="true"></div>
   <div id="mobile-drawer" inert class="fixed top-[72px] right-0 bottom-0 w-full max-w-xs bg-white border-l border-slate-100 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out lg:hidden z-50 flex flex-col justify-between p-6 overflow-y-auto" aria-label="Menu di động">
     <nav class="space-y-1.5">
+      <a href="about.html" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Về chúng tôi</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+      </a>
       <a href="#dich-vu" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
         <span>Dịch vụ cốt lõi</span>
         <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
@@ -344,7 +334,7 @@
 
   <main id="main-content">
     <!-- ==========================================================================
-         1. HERO SECTION
+         1. HERO SECTION | PHẦN GIỚI THIỆU ĐẦU TRANG
          ========================================================================== -->
     <section id="top" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 hero-pattern overflow-hidden scroll-mt-24">
       <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
@@ -353,7 +343,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           
-          <!-- Cột Trái: Thông điệp & CTA -->
+          <!-- Cột trái: Thông điệp và nút kêu gọi hành động -->
           <div class="lg:col-span-7 text-left reveal reveal-left is-visible">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-navy-900 text-xs sm:text-sm font-semibold mb-6">
               <span class="w-2 h-2 rounded-full bg-blue-600"></span>
@@ -371,7 +361,7 @@
               Đồng hành cùng <strong>500+ doanh nghiệp SME & Startup</strong> kiểm soát chặt chẽ hóa đơn chứng từ, tối ưu chi phí hợp lệ và loại bỏ hoàn toàn rủi ro chậm nộp tờ khai thuế.
             </p>
 
-            <!-- 2 Nút CTA chính -->
+            <!-- Hai nút kêu gọi hành động chính -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
               <a href="#lien-he" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base shadow-lg shadow-blue-600/25 hover:shadow-blue-600/40 transition-all hover:-translate-y-0.5">
                 <i data-lucide="calendar-check" class="w-5 h-5"></i>
@@ -400,10 +390,10 @@
             </div>
           </div>
 
-          <!-- Cột Phải: UI Dashboard Quản Trị Thuế Trực Quan -->
+          <!-- Cột phải: Giao diện bảng điều khiển thuế trực quan -->
           <div class="lg:col-span-5 relative reveal reveal-right is-visible">
             <div class="relative bg-white rounded-3xl p-6 sm:p-7 shadow-2xl shadow-navy-900/10 border border-slate-100">
-              <!-- Header Dashboard -->
+              <!-- Phần đầu bảng điều khiển -->
               <div class="flex items-center justify-between pb-5 mb-5 border-b border-slate-100">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center">
@@ -420,7 +410,7 @@
                 </span>
               </div>
 
-              <!-- Cảnh báo hạn nộp thuế & Chỉ số tối ưu -->
+              <!-- Cảnh báo hạn nộp thuế và chỉ số tối ưu -->
               <div class="space-y-4 mb-6">
                 <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200/80 flex items-start gap-3">
                   <div class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
@@ -481,7 +471,7 @@
               </div>
             </div>
 
-            <!-- Badge nổi 1 -->
+            <!-- Nhãn thông tin nổi thứ nhất -->
             <div class="hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-navy-900 text-white shadow-xl absolute -bottom-5 -right-4 animate-float-reverse">
               <div class="w-9 h-9 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center">
                 <i data-lucide="lock" class="w-4 h-4"></i>
@@ -498,7 +488,7 @@
     </section>
 
     <!-- ==========================================================================
-         2. THANH CHỈ SỐ UY TÍN (ANIMATED STATS BAR)
+         2. TRUST STATS BAR | DẢI CHỈ SỐ UY TÍN
          ========================================================================== -->
     <section id="stats-section" class="py-12 sm:py-16 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-700 text-white relative overflow-hidden scroll-mt-24">
       <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:20px_20px]" aria-hidden="true"></div>
@@ -542,7 +532,7 @@
     </section>
 
     <!-- ==========================================================================
-         3. LƯỚI 6 DỊCH VỤ CỐT LÕI + MODAL CHI TIẾT THÔNG MINH
+         3. CORE SERVICES & SERVICE MODAL | DỊCH VỤ CỐT LÕI & HỘP THOẠI CHI TIẾT
          ========================================================================== -->
     <section id="dich-vu" class="py-16 sm:py-24 bg-white scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -560,10 +550,10 @@
           </p>
         </div>
 
-        <!-- Grid 6 Services -->
+        <!-- Lưới sáu dịch vụ -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           
-          <!-- Service 0 -->
+          <!-- Dịch vụ 1 -->
           <article class="service-card reveal reveal-up bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-6">
@@ -588,7 +578,7 @@
             </div>
           </article>
 
-          <!-- Service 1 -->
+          <!-- Dịch vụ 2 -->
           <article class="service-card reveal reveal-up delay-100 bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-6">
@@ -613,7 +603,7 @@
             </div>
           </article>
 
-          <!-- Service 2 -->
+          <!-- Dịch vụ 3 -->
           <article class="service-card reveal reveal-up delay-200 bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-6">
@@ -638,7 +628,7 @@
             </div>
           </article>
 
-          <!-- Service 3 -->
+          <!-- Dịch vụ 4 -->
           <article class="service-card reveal reveal-up bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-6">
@@ -663,7 +653,7 @@
             </div>
           </article>
 
-          <!-- Service 4 -->
+          <!-- Dịch vụ 5 -->
           <article class="service-card reveal reveal-up delay-100 bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-6">
@@ -688,7 +678,7 @@
             </div>
           </article>
 
-          <!-- Service 5 -->
+          <!-- Dịch vụ 6 -->
           <article class="service-card reveal reveal-up delay-200 bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-6">
@@ -718,7 +708,7 @@
     </section>
 
     <!-- ==========================================================================
-         4. CÔNG CỤ ƯỚC TÍNH PHÍ KẾ TOÁN NHANH (INTERACTIVE FEE ESTIMATOR)
+         4. FEE ESTIMATOR | CÔNG CỤ ƯỚC TÍNH PHÍ KẾ TOÁN
          ========================================================================== -->
     <section id="uoc-tinh-phi" class="py-16 sm:py-24 bg-blue-50/40 border-y border-slate-200/80 scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -803,7 +793,7 @@
               </div>
             </div>
 
-            <!-- Cột Phải (5 cột): Kết quả ước tính phí & Quyền lợi đi kèm -->
+            <!-- Cột phải (5 cột): Kết quả ước tính phí và quyền lợi đi kèm -->
             <div class="lg:col-span-5 bg-gradient-to-br from-navy-900 to-navy-700 text-white p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden">
               <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-sky-400/15 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
 
@@ -823,7 +813,7 @@
 
                 <p class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">Quyền lợi đã bao gồm trong phí:</p>
                 <ul id="est-benefits-list" class="space-y-2.5 text-sm text-slate-200 mb-8">
-                  <!-- Render bằng JS -->
+                  <!-- Nội dung được tạo bằng JavaScript -->
                 </ul>
               </div>
 
@@ -840,7 +830,7 @@
     </section>
 
     <!-- ==========================================================================
-         5. QUY TRÌNH 4 BƯỚC MINH BẠCH
+         5. SERVICE WORKFLOW | QUY TRÌNH DỊCH VỤ 4 BƯỚC
          ========================================================================== -->
     <section id="quy-trinh" class="py-16 sm:py-24 bg-white scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -857,7 +847,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-          <!-- Đường nối ngang trên Desktop -->
+          <!-- Đường nối ngang trên máy tính -->
           <div class="hidden lg:block absolute top-8 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-blue-500/20 via-blue-600 to-sky-400/20" aria-hidden="true"></div>
 
           <!-- Bước 1 -->
@@ -916,7 +906,7 @@
     </section>
 
     <!-- ==========================================================================
-         6. BẢNG GIÁ 3 GÓI DỊCH VỤ (CHUYỂN ĐỔI CHU KỲ QUÝ / NĂM -15%)
+         6. PRICING PLANS | BẢNG GIÁ CÁC GÓI DỊCH VỤ
          ========================================================================== -->
     <section id="bang-gia" class="py-16 sm:py-24 bg-blue-50/40 border-t border-slate-200/80 scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -931,7 +921,7 @@
             Lựa chọn chu kỳ thanh toán linh hoạt. Tiết kiệm ngay <strong>15% chi phí</strong> khi đăng ký gói hợp đồng theo năm.
           </p>
 
-          <!-- Nút gạt chuyển đổi chu kỳ thanh toán (Quý vs Năm -15%) -->
+          <!-- Nút chuyển đổi chu kỳ thanh toán (quý hoặc năm, giảm 15%) -->
           <div class="inline-flex items-center p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm" role="tablist" aria-label="Chọn chu kỳ thanh toán">
             <button type="button" id="billing-quarterly-btn" data-billing="quarterly" role="tab" aria-selected="true"
               class="billing-toggle-btn px-5 sm:px-6 py-2.5 rounded-xl text-sm font-bold transition-all bg-navy-900 text-white shadow">
@@ -945,7 +935,7 @@
           </div>
         </div>
 
-        <!-- 3 Gói Dịch Vụ -->
+        <!-- Ba gói dịch vụ -->
         <div id="pricing-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch transition-opacity duration-200">
           
           <!-- Gói 1: Gói Khởi Nghiệp -->
@@ -1107,13 +1097,13 @@
     </section>
 
     <!-- ==========================================================================
-         7. HỎI ĐÁP (CSS GRID FAQ ACCORDION) & FORM ĐĂNG KÝ TƯ VẤN
+         7. FAQ & CONSULTATION FORM | HỎI ĐÁP & BIỂU MẪU ĐĂNG KÝ TƯ VẤN
          ========================================================================== -->
     <section id="hoi-dap" class="py-16 sm:py-24 bg-white scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
-          <!-- Cột Trái (5 cột): FAQ Accordion sử dụng CSS Grid -->
+          <!-- Cột trái (5 cột): Danh sách hỏi đáp mở rộng bằng lưới CSS -->
           <div class="lg:col-span-5 reveal reveal-left">
             <span class="inline-block px-3.5 py-1 rounded-full bg-blue-600/10 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
               Giải Đáp Thắc Mắc
@@ -1126,7 +1116,7 @@
             </p>
 
             <div class="space-y-4" id="faq-accordion">
-              <!-- FAQ 1 -->
+              <!-- Câu hỏi thường gặp 1 -->
               <div class="faq-item open rounded-2xl border border-blue-200/80 bg-blue-50/40 p-5">
                 <button type="button" aria-expanded="true" class="faq-trigger w-full flex items-center justify-between text-left gap-4 font-display font-bold text-navy-900 text-sm sm:text-base">
                   <span>1. Công ty mới thành lập chưa phát sinh doanh thu có phải nộp báo cáo thuế không?</span>
@@ -1141,7 +1131,7 @@
                 </div>
               </div>
 
-              <!-- FAQ 2 -->
+              <!-- Câu hỏi thường gặp 2 -->
               <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
                 <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between text-left gap-4 font-display font-bold text-navy-900 text-sm sm:text-base">
                   <span>2. Nếu dịch vụ kê khai sai dẫn đến bị phạt thuế thì ai chịu trách nhiệm?</span>
@@ -1156,7 +1146,7 @@
                 </div>
               </div>
 
-              <!-- FAQ 3 -->
+              <!-- Câu hỏi thường gặp 3 -->
               <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
                 <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between text-left gap-4 font-display font-bold text-navy-900 text-sm sm:text-base">
                   <span>3. Doanh nghiệp cần chuẩn bị chứng từ gì hàng tháng?</span>
@@ -1171,7 +1161,7 @@
                 </div>
               </div>
 
-              <!-- FAQ 4 -->
+              <!-- Câu hỏi thường gặp 4 -->
               <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
                 <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between text-left gap-4 font-display font-bold text-navy-900 text-sm sm:text-base">
                   <span>4. Khi kết thúc hợp đồng, công ty có được bàn giao đầy đủ file dữ liệu sổ sách không?</span>
@@ -1188,7 +1178,7 @@
             </div>
           </div>
 
-          <!-- Cột Phải (7 cột): Form Đăng Ký Tư Vấn -->
+          <!-- Cột phải (7 cột): Biểu mẫu đăng ký tư vấn -->
           <div id="lien-he" class="lg:col-span-7 reveal reveal-right scroll-mt-24">
             <div class="bg-gradient-to-br from-navy-900 to-navy-700 rounded-3xl p-7 sm:p-10 text-white shadow-2xl relative overflow-hidden">
               <div class="absolute -top-20 -right-20 w-64 h-64 bg-sky-400/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
@@ -1237,7 +1227,7 @@
                       </p>
                     </div>
 
-                    <!-- Số điện thoại Việt Nam (Validation thời gian thực) -->
+                    <!-- Số điện thoại Việt Nam (kiểm tra dữ liệu tức thời) -->
                     <div>
                       <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
                         Số điện thoại / Zalo <span class="text-sky-400">*</span>
@@ -1311,7 +1301,7 @@
   </main>
 
   <!-- ==========================================================================
-       8. FOOTER ĐẦY ĐỦ THÔNG TIN PHÁP LÝ & LIÊN HỆ
+       8. FOOTER | CHÂN TRANG: THÔNG TIN PHÁP LÝ & LIÊN HỆ
        ========================================================================== -->
   <footer class="bg-navy-950 text-slate-300 pt-16 pb-10 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1372,6 +1362,7 @@
         <div class="lg:col-span-3">
           <h3 class="font-display font-bold text-white text-base mb-5">Liên Kết Nhanh</h3>
           <ul class="space-y-3 text-sm text-slate-400 mb-6">
+            <li><a href="about.html" class="hover:text-sky-400 transition-colors">Về chúng tôi</a></li>
             <li><a href="#uoc-tinh-phi" class="hover:text-sky-400 transition-colors">Công cụ ước tính phí kế toán</a></li>
             <li><a href="#quy-trinh" class="hover:text-sky-400 transition-colors">Quy trình 4 bước triển khai</a></li>
             <li><a href="#bang-gia" class="hover:text-sky-400 transition-colors">Bảng giá dịch vụ mới nhất</a></li>
@@ -1386,7 +1377,7 @@
 
       </div>
 
-      <!-- Copyright -->
+      <!-- Thông tin bản quyền -->
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
         <p>© 2026 Công Ty TNHH Dịch Vụ Kế Toán & Đại Lý Thuế An Tâm. Bảo lưu mọi quyền.</p>
         <div class="flex items-center gap-5">
@@ -1398,7 +1389,7 @@
   </footer>
 
   <!-- ==========================================================================
-       MODAL CHI TIẾT ĐẦU VIỆC DỊCH VỤ (ACCESSIBLE DIALOG)
+       SERVICE DETAIL MODAL | HỘP THOẠI CHI TIẾT DỊCH VỤ (HỖ TRỢ TRUY CẬP)
        ========================================================================== -->
   <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div id="service-modal-panel" class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
@@ -1427,7 +1418,7 @@
       <div class="bg-blue-50/50 rounded-2xl p-5 border border-blue-100 mb-6">
         <p class="text-sm font-bold uppercase tracking-wider text-navy-900 mb-3">Chi tiết các hạng mục An Tâm Kế Toán thực hiện:</p>
         <ul id="modal-tasks" class="space-y-2.5 text-sm text-slate-700">
-          <!-- Render bằng JS -->
+          <!-- Nội dung được tạo bằng JavaScript -->
         </ul>
       </div>
 
@@ -1446,16 +1437,16 @@
   </div>
 
   <!-- ==========================================================================
-       FLOATING ACTION BUTTONS: BACK-TO-TOP & HOTLINE NỔI GÓC MÀN HÌNH
+       FLOATING ACTIONS | CÁC NÚT NỔI: VỀ ĐẦU TRANG & GỌI ĐƯỜNG DÂY NÓNG
        ========================================================================== -->
   <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
-    <!-- Nút Back to Top (Hiện khi cuộn xuống > 400px) -->
+    <!-- Nút về đầu trang (hiện khi cuộn xuống hơn 400px) -->
     <button type="button" id="back-to-top-btn" aria-label="Cuộn lên đầu trang"
       class="hidden w-11 h-11 rounded-full bg-navy-900 hover:bg-navy-800 text-white shadow-lg border border-white/10 items-center justify-center transition-all hover:-translate-y-0.5">
       <i data-lucide="arrow-up" class="w-5 h-5"></i>
     </button>
 
-    <!-- Nút Hotline nổi có hiệu ứng Pulse -->
+    <!-- Nút gọi đường dây nóng nổi có hiệu ứng nhịp đập -->
     <a href="tel:0909888686" aria-label="Gọi ngay hotline 0909 888 686"
       class="relative pulse-ring flex items-center gap-2.5 px-4 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-xl transition-all hover:-translate-y-0.5">
       <i data-lucide="phone-call" class="w-5 h-5"></i>
@@ -1464,14 +1455,14 @@
   </div>
 
   <!-- ==========================================================================
-       VANILLA JAVASCRIPT ARCHITECTURE (DATA -> STATE -> HANDLERS -> INIT)
+       JAVASCRIPT STRUCTURE | CẤU TRÚC JAVASCRIPT (DỮ LIỆU -> TRẠNG THÁI -> XỬ LÝ -> KHỞI TẠO)
        ========================================================================== -->
   <script>
     (() => {
       'use strict';
 
       /* ========================================================================
-         1. DATA LAYER (Dữ liệu dịch vụ, ước tính phí & bảng giá)
+         1. DATA LAYER | LỚP DỮ LIỆU (Dịch vụ, ước tính phí và bảng giá)
          ======================================================================== */
       const SERVICES_DATA = [
         {
@@ -1708,7 +1699,7 @@
       };
 
       /* ========================================================================
-         2. APPLICATION STATE
+         2. APPLICATION STATE | TRẠNG THÁI ỨNG DỤNG
          ======================================================================== */
       const state = {
         isMobileMenuOpen: false,
@@ -1723,7 +1714,7 @@
       };
 
       /* ========================================================================
-         3. DOM REFERENCES
+         3. DOM REFERENCES | THAM CHIẾU CÁC PHẦN TỬ TRANG
          ======================================================================== */
       const dom = {
         progressBar: document.getElementById('scroll-progress-bar'),
@@ -1737,7 +1728,7 @@
         iconMenuClose: document.getElementById('icon-menu-close'),
         mobileNavLinks: document.querySelectorAll('.mobile-nav-link'),
         backToTopBtn: document.getElementById('back-to-top-btn'),
-        // Modal
+        // Hộp thoại dịch vụ
         serviceModal: document.getElementById('service-modal'),
         closeModalBtn: document.getElementById('close-modal-btn'),
         modalTitle: document.getElementById('modal-title'),
@@ -1745,7 +1736,7 @@
         modalSubtitle: document.getElementById('modal-subtitle'),
         modalTasks: document.getElementById('modal-tasks'),
         modalCtaBtn: document.getElementById('modal-cta-btn'),
-        // Estimator
+        // Công cụ ước tính phí
         sectorBtns: document.querySelectorAll('.sector-btn'),
         estVolumeBtns: document.querySelectorAll('.est-volume-btn'),
         estTierBadge: document.getElementById('est-tier-badge'),
@@ -1753,11 +1744,11 @@
         estSummaryText: document.getElementById('est-summary-text'),
         estBenefitsList: document.getElementById('est-benefits-list'),
         applyEstimateBtn: document.getElementById('apply-estimate-btn'),
-        // Pricing
+        // Bảng giá
         billingToggleBtns: document.querySelectorAll('.billing-toggle-btn'),
         pricingGrid: document.getElementById('pricing-grid'),
         packageCards: document.querySelectorAll('[data-package-card]'),
-        // Form
+        // Biểu mẫu
         form: document.getElementById('consultation-form'),
         fullName: document.getElementById('fullName'),
         phone: document.getElementById('phone'),
@@ -1812,10 +1803,10 @@
       }
 
       /* ========================================================================
-         4. EVENT HANDLERS & UI CONTROLLERS
+         4. EVENT HANDLERS & UI CONTROLLERS | XỬ LÝ SỰ KIỆN & ĐIỀU KHIỂN GIAO DIỆN
          ======================================================================== */
 
-      // 4.1 Scroll Progress Bar, Navbar Glassmorphism, Scroll Spy & Back-to-top
+      // 4.1 Thanh tiến trình cuộn, thanh điều hướng và nút về đầu trang
       let scrollFramePending = false;
 
       function handleScroll() {
@@ -1829,7 +1820,7 @@
           const progress = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
           dom.progressBar.style.width = `${progress}%`;
 
-          // Glassmorphism shrink
+          // Thu gọn thanh điều hướng khi cuộn
           if (scrollTop > 28) {
             dom.navbar.classList.add('navbar-scrolled', 'py-3');
             dom.navbar.classList.remove('py-4');
@@ -1838,7 +1829,7 @@
             dom.navbar.classList.add('py-4');
           }
 
-          // Back to top visibility
+          // Hiển thị hoặc ẩn nút về đầu trang
           if (scrollTop > 450) {
             dom.backToTopBtn.classList.remove('hidden');
             dom.backToTopBtn.classList.add('flex');
@@ -1847,7 +1838,7 @@
             dom.backToTopBtn.classList.remove('flex');
           }
 
-          // Scroll Spy
+          // Cập nhật mục điều hướng đang xem
           let activeId = '';
           dom.sections.forEach(sec => {
             const activationOffset = sec.id === 'lien-he' ? 200 : 150;
@@ -1867,7 +1858,7 @@
         });
       }
 
-      // 4.2 Mobile Drawer Menu Controller
+      // 4.2 Điều khiển menu trượt trên điện thoại
       function toggleMobileMenu(isOpen) {
         state.isMobileMenuOpen = isOpen;
         dom.mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
@@ -1890,7 +1881,7 @@
         }
       }
 
-      // 4.3 Service Detail Modal Controller
+      // 4.3 Điều khiển hộp thoại chi tiết dịch vụ
       function openServiceModal(index) {
         const service = SERVICES_DATA[index];
         if (!service) return;
@@ -1952,7 +1943,7 @@
         }
       }
 
-      // 4.4 Scroll down to Form & Pre-fill
+      // 4.4 Cuộn đến biểu mẫu và điền sẵn thông tin
       function scrollToFormWithSelection(serviceName, noteText = '') {
         for (let i = 0; i < dom.serviceSelect.options.length; i++) {
           if (dom.serviceSelect.options[i].value === serviceName) {
@@ -1968,13 +1959,13 @@
         setTimeout(() => dom.fullName.focus(), 600);
       }
 
-      // 4.5 Interactive Fee Estimator Renderer
+      // 4.5 Cập nhật giao diện công cụ ước tính phí
       function renderEstimator() {
         const { industry, volume } = state.estimator;
         const industryObj = ESTIMATOR_MATRIX[industry];
         const plan = industryObj.volumes[volume];
 
-        // Update Industry Buttons UI
+        // Cập nhật giao diện nút chọn lĩnh vực
         dom.sectorBtns.forEach(btn => {
           const isActive = btn.dataset.sector === state.estimator.industry;
           btn.setAttribute('aria-checked', String(isActive));
@@ -1989,7 +1980,7 @@
           }
         });
 
-        // Update Volume Buttons UI
+        // Cập nhật giao diện nút chọn số lượng hóa đơn
         dom.estVolumeBtns.forEach(btn => {
           const isSelected = btn.dataset.volume === volume;
           btn.setAttribute('aria-checked', String(isSelected));
@@ -1998,7 +1989,7 @@
             : 'est-volume-btn py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 font-bold text-sm transition-all text-center';
         });
 
-        // Update Result Panel
+        // Cập nhật bảng kết quả
         const packageName = plan.packageId === 'large'
           ? ESTIMATOR_ONLY_PACKAGE_NAMES.large
           : PACKAGE_DATA[plan.packageId].name;
@@ -2015,7 +2006,7 @@
         renderIcons();
       }
 
-      // 4.6 Pricing Cycle Toggle Controller (Quý vs Năm -15%)
+      // 4.6 Điều khiển chu kỳ thanh toán (quý hoặc năm, giảm 15%)
       function renderPricingCycle(cycle) {
         state.billingCycle = cycle;
         dom.billingToggleBtns.forEach(btn => {
@@ -2051,7 +2042,7 @@
         }, 140);
       }
 
-      // 4.7 Form Real-time Validation & Submit Handler
+      // 4.7 Kiểm tra dữ liệu và xử lý gửi biểu mẫu
       function isValidVietnamPhone(rawPhone) {
         const cleaned = rawPhone.replace(/[\s.-]/g, '');
         return /^(03|05|07|08|09)\d{8}$/.test(cleaned);
@@ -2121,8 +2112,8 @@
 
         setFormLoading(true);
 
-        // Bản demo: setTimeout chỉ mô phỏng gửi form thành công.
-        // TODO: Thay bằng fetch() tới API/endpoint thật trước khi đưa vào production.
+        // Bản mẫu: setTimeout chỉ mô phỏng việc gửi biểu mẫu thành công.
+        // TODO: Thay bằng fetch() đến API thật trước khi triển khai.
         setTimeout(() => {
           const clientName = dom.fullName.value.trim();
           const clientPhone = dom.phone.value.trim();
@@ -2155,7 +2146,7 @@
         }, 700);
       }
 
-      // 4.8 Counter Animation for Stats Bar
+      // 4.8 Hiệu ứng số chạy trên dải thống kê
       function startCounters() {
         document.querySelectorAll('.counter').forEach(el => {
           const target = parseFloat(el.dataset.target || '0');
@@ -2179,7 +2170,7 @@
       }
 
       /* ========================================================================
-         5. INITIALIZATION & EVENT BINDINGS
+         5. INITIALIZATION & EVENT BINDINGS | KHỞI TẠO & GẮN SỰ KIỆN
          ======================================================================== */
       function init() {
         renderIcons();
@@ -2188,21 +2179,21 @@
         renderPricingCycle(state.billingCycle);
         renderEstimator();
 
-        // Scroll & Back-to-top
+        // Cuộn trang và nút về đầu trang
         window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll();
         dom.backToTopBtn.addEventListener('click', () => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // Mobile Drawer Events
+        // Sự kiện menu trượt trên điện thoại
         dom.mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(!state.isMobileMenuOpen));
         dom.mobileBackdrop.addEventListener('click', () => toggleMobileMenu(false));
         dom.mobileNavLinks.forEach(link => {
           link.addEventListener('click', () => toggleMobileMenu(false));
         });
 
-        // Service Modal Events
+        // Sự kiện hộp thoại dịch vụ
         document.querySelectorAll('.open-service-modal').forEach(btn => {
           btn.addEventListener('click', () => {
             openServiceModal(Number(btn.dataset.serviceIndex));
@@ -2218,7 +2209,7 @@
           if (serviceIndex !== null) scrollToFormWithSelection(SERVICE_NAMES[serviceIndex]);
         });
 
-        // Global Escape key handler (closes Drawer or Modal)
+        // Xử lý phím Escape toàn trang (đóng menu hoặc hộp thoại)
         document.addEventListener('keydown', (e) => {
           keepFocusInsideModal(e);
           if (e.key === 'Escape') {
@@ -2227,7 +2218,7 @@
           }
         });
 
-        // Interactive Fee Estimator Events
+        // Sự kiện công cụ ước tính phí
         dom.sectorBtns.forEach(btn => {
           btn.addEventListener('click', () => {
             state.estimator.industry = btn.dataset.sector;
@@ -2252,7 +2243,7 @@
           scrollToFormWithSelection(SERVICE_NAMES[0], noteSummary);
         });
 
-        // Pricing Cycle Toggle & Select Package Events
+        // Sự kiện đổi chu kỳ thanh toán và chọn gói dịch vụ
         dom.billingToggleBtns.forEach(btn => {
           btn.addEventListener('click', () => renderPricingCycle(btn.dataset.billing));
         });
@@ -2264,7 +2255,7 @@
           });
         });
 
-        // FAQ Accordion (CSS Grid)
+        // Danh sách hỏi đáp mở rộng bằng lưới CSS
         document.querySelectorAll('.faq-trigger').forEach(trigger => {
           trigger.addEventListener('click', () => {
             const item = trigger.closest('.faq-item');
@@ -2282,7 +2273,7 @@
           });
         });
 
-        // Form Real-time Validation & Submit
+        // Kiểm tra dữ liệu tức thời và gửi biểu mẫu
         dom.fullName.addEventListener('input', () => {
           if (!dom.errorFullName.classList.contains('hidden')) validateNameField();
         });
@@ -2306,7 +2297,7 @@
           dom.form.classList.remove('hidden');
         });
 
-        // IntersectionObserver for Staggered Reveal & Stats Counter
+        // Theo dõi nội dung khi cuộn để hiện dần và chạy số thống kê
         const revealObserver = new IntersectionObserver((entries, observer) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
