@@ -43,6 +43,30 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    const navbar = document.getElementById('navbar');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+
+    if (navbar && mobileBackdrop && mobileDrawer) {
+      const syncMobileMenuPosition = () => {
+        root.style.setProperty('--mobile-menu-top', `${navbar.getBoundingClientRect().bottom}px`);
+      };
+
+      syncMobileMenuPosition();
+      window.addEventListener('resize', syncMobileMenuPosition, { passive: true });
+
+      if ('ResizeObserver' in window) {
+        const navbarObserver = new ResizeObserver(syncMobileMenuPosition);
+        navbarObserver.observe(navbar, { box: 'border-box' });
+      }
+
+      navbar.addEventListener('transitionend', event => {
+        if (event.target === navbar) {
+          syncMobileMenuPosition();
+        }
+      });
+    }
+
     const toggleButtons = document.querySelectorAll('[data-theme-toggle]');
     if (toggleButtons.length === 0) {
       console.error('Không tìm thấy nút chuyển giao diện trên trang.');
